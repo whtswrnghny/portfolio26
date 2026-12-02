@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     PROJEKTSEITE · Typ: VIDEOARBEIT
+     Alle Projektseiten haben dasselbe Grundgerüst:
+       Kopf  →  Bühne (je nach Medium)  →  Entstehung (Collage)  →  Vor/Zurück
+     Zum Anlegen eines neuen Projekts: diese Datei kopieren, Inhalte ersetzen,
+     Eintrag in data.js ergänzen.
+     ========================================================================== -->
+<html lang="de" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arbeitstitel 01 — Dein Name</title>
+  <meta name="description" content="Arbeitstitel 01 (Video, 20XX) von Dein Name. [Platzhalter – eigene Beschreibung einsetzen]">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/images/site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../data.js"></script>
+  <script src="../script.js"></script>
+</head>
+<body data-page="project" data-project="projekt-01">
+
+  <header data-component="header"></header>
+
+  <main id="main" class="project">
+
+    <!-- ===== KOPF: Titel + dezente Angaben ===== -->
+    <section class="project__head" aria-labelledby="project-title">
+      <h1 class="project__title" id="project-title">Arbeitstitel 01</h1>
+      <ul class="project__meta">
+        <li>20XX</li>
+        <li>Video</li>
+        <li>[Dauer · Technik]</li>
+      </ul>
+    </section>
+
+    <!-- ===== BÜHNE: Video ================================================
+         Großflächiges Video, kaum Player-Elemente (erscheinen nur bei Mausbewegung).
+         Darunter überlappen Standbilder das Video leicht. -->
+    <section class="stage stage--video stage--bleed" aria-label="Videoarbeit">
+      <div class="player" data-player="project">
+        <!-- ▼ HIER DEIN VIDEO: assets/videos/projekt-01.mp4 ersetzen -->
+        <video autoplay muted loop playsinline preload="metadata"
+               poster="../assets/images/projekt-01/still-01.jpg"
+               aria-label="Videoarbeit Arbeitstitel 01 (Platzhaltervideo)">
+          <source src="../assets/videos/projekt-01.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="free-grid">
+        <!-- ▼ HIER EIGENES BILD: Video-Stills o. Ä. -->
+        <figure class="piece" data-shape="blob-a" style="--c: 2 / span 4; --cm: 1 / span 4; --z: 2">
+          <img src="../assets/images/projekt-01/still-02.jpg" alt="Platzhalter: konzentrische Farbbänder in Grün, Blau und Gelb, Video-Still" loading="lazy">
+        </figure>
+        <figure class="piece" style="--c: 8 / span 4; --cm: 3 / span 4; --y: 7vw">
+          <img src="../assets/images/projekt-01/cover.jpg" alt="Platzhalter: flüssige Neonformen in Pink, Rot und Blau, Video-Still" loading="lazy">
+          <figcaption>Standbild</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== ENTSTEHUNG: verschiebbare Collage ============================
+         Elemente per Maus/Finger ziehen (oder fokussieren + Pfeiltasten).
+         --x / --y = Startposition (%), --w = Breite (%), --r = Drehung.
+         Neues Element: einfach eine weitere <figure class="collage__item"> ergänzen. -->
+    <section class="process" aria-labelledby="process-title">
+      <h2 class="section-label" id="process-title"><span>Entstehung</span><span>Elemente verschiebbar</span></h2>
+      <div class="collage" data-collage>
+        <!-- ▼ HIER EIGENES MATERIAL: Skizzen, Recherche, Stills, Zwischenstände -->
+        <figure class="collage__item" style="--x: 4%; --y: 6%; --w: 30%; --r: -2deg" aria-label="Verschiebbar: Skizze">
+          <img src="../assets/images/projekt-01/prozess-01.jpg" alt="Platzhalter: Höhenlinien in Pink und Blau auf Papier, Skizze">
+        </figure>
+        <div class="collage__item collage__note" style="--x: 38%; --y: 4%; --w: 20%; --r: 2deg" aria-label="Verschiebbar: Notiz">
+          [Notiz · Recherche · Zitat — hier eigenen Text einfügen]
+        </div>
+        <figure class="collage__item" style="--x: 62%; --y: 10%; --w: 20%; --r: 3deg" aria-label="Verschiebbar: Materialstudie">
+          <img src="../assets/images/projekt-01/prozess-02.jpg" alt="Platzhalter: grüne Höhenlinien auf Schwarz, Materialstudie">
+        </figure>
+        <figure class="collage__item" data-shape="round" style="--x: 20%; --y: 46%; --w: 22%" aria-label="Verschiebbar: Farbexperiment">
+          <img src="../assets/images/projekt-01/prozess-03.jpg" alt="Platzhalter: kreisförmiger Ausschnitt eines Farbexperiments">
+        </figure>
+        <figure class="collage__item" style="--x: 50%; --y: 52%; --w: 26%; --r: -3deg" aria-label="Verschiebbar: Zwischenstand">
+          <img src="../assets/images/projekt-01/still-01.jpg" alt="Platzhalter: blau-pinke Flüssigkeitsstruktur, Zwischenstand">
+        </figure>
+        <div class="collage__note collage__item" style="--x: 80%; --y: 66%; --w: 16%; --r: -4deg" aria-label="Verschiebbar: verworfene Idee">
+          [verworfene Idee]
+        </div>
+      </div>
+    </section>
+
+    <!-- Vor/Zurück: wird aus data.js erzeugt -->
+    <nav class="pager" data-pager aria-label="Projektnavigation"></nav>
+
+  </main>
+
+  <footer data-component="footer"></footer>
+
+</body>
+</html>

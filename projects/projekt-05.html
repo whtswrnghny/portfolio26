@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     PROJEKTSEITE · Typ: EXPERIMENTELL
+     Gleiches Grundgerüst. Die Bühne kombiniert Bild, bewegte Schleifen und
+     wenige Textfragmente frei miteinander.
+     ========================================================================== -->
+<html lang="de" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arbeitstitel 05 — Dein Name</title>
+  <meta name="description" content="Arbeitstitel 05 (experimentelle Arbeit, 20XX) von Dein Name. [Platzhalter – eigene Beschreibung einsetzen]">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/images/site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../data.js"></script>
+  <script src="../script.js"></script>
+</head>
+<body data-page="project" data-project="projekt-05">
+
+  <header data-component="header"></header>
+
+  <main id="main" class="project">
+
+    <section class="project__head" aria-labelledby="project-title">
+      <h1 class="project__title" id="project-title">Arbeitstitel 05</h1>
+      <ul class="project__meta">
+        <li>20XX</li>
+        <li>Experimentell</li>
+        <li>[Medien · Technik]</li>
+      </ul>
+    </section>
+
+    <!-- ===== BÜHNE: freie Kombination ===================================== -->
+    <section class="stage" aria-label="Experimentelle Komposition">
+      <div class="free-grid">
+        <!-- ▼ HIER EIGENE BILDER -->
+        <figure class="piece" data-shape="blob-b" style="--c: 1 / span 4; --cm: 1 / span 4">
+          <img src="../assets/images/projekt-05/exp-01.jpg" alt="Platzhalter: Hochformat, flüssige Formen in Pink, Schwarz und Grün" loading="lazy">
+        </figure>
+
+        <!-- ▼ HIER EIGENE VIDEO-SCHLEIFE (kurz, ohne Ton): assets/videos/loop-a.mp4
+             data-autopause = läuft nur, solange sichtbar -->
+        <figure class="piece" data-shape="round" style="--c: 5 / span 4; --cm: 3 / span 4; --y: 10vw; --z: 2">
+          <video role="img" aria-label="Platzhalter: Videoschleife, fließendes Giftgrün und Cyan"
+                 autoplay muted loop playsinline preload="metadata" data-autopause
+                 poster="../assets/images/projekt-05/prozess-02.jpg">
+            <source src="../assets/videos/loop-a.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <!-- Textfragmente: sparsam einsetzen -->
+        <p class="fragment" style="--c: 9 / span 4; --cm: 2 / span 5; --y: 4vw">[Textfragment — nur wenige Worte]</p>
+
+        <figure class="piece" style="--c: 3 / span 6; --cm: 1 / span 6; --y: -3vw; --z: 1">
+          <img src="../assets/images/projekt-05/exp-02.jpg" alt="Platzhalter: Querformat, konzentrische Farbbänder in Pink, Rot und Schwarz" loading="lazy">
+        </figure>
+
+        <figure class="piece" data-shape="arch" style="--c: 9 / span 3; --cm: 4 / span 3; --y: 6vw; --rot: 3deg; --z: 2">
+          <video role="img" aria-label="Platzhalter: Videoschleife, fließendes Pink und Rot im Hochformat"
+                 autoplay muted loop playsinline preload="metadata" data-autopause
+                 poster="../assets/images/projekt-05/exp-01.jpg">
+            <source src="../assets/videos/loop-b.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <p class="fragment" style="--c: 2 / span 5; --cm: 1 / span 5; --y: 2vw">[noch ein Fragment]</p>
+
+        <figure class="piece" style="--c: 5 / span 7; --cm: 1 / span 6; --y: -6vw; --z: 1">
+          <img src="../assets/images/projekt-05/cover.jpg" alt="Platzhalter: konzentrische Farbbänder in allen Neonfarben" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section class="process" aria-labelledby="process-title">
+      <h2 class="section-label" id="process-title"><span>Entstehung</span><span>Elemente verschiebbar</span></h2>
+      <div class="collage" data-collage>
+        <!-- ▼ HIER EIGENES MATERIAL: Moodboards, Experimente, verworfene Ideen -->
+        <figure class="collage__item" style="--x: 6%; --y: 8%; --w: 28%; --r: -2deg" aria-label="Verschiebbar: Moodboard">
+          <img src="../assets/images/projekt-05/prozess-01.jpg" alt="Platzhalter: pinke und grüne Höhenlinien auf Papier, Moodboard-Ausschnitt">
+        </figure>
+        <figure class="collage__item" data-shape="blob-a" style="--x: 40%; --y: 14%; --w: 20%; --r: 3deg" aria-label="Verschiebbar: Materialexperiment">
+          <img src="../assets/images/projekt-05/prozess-02.jpg" alt="Platzhalter: Materialexperiment in Cyan und Blau">
+        </figure>
+        <figure class="collage__item" style="--x: 64%; --y: 6%; --w: 24%; --r: -3deg" aria-label="Verschiebbar: Zeichnung">
+          <img src="../assets/images/projekt-05/prozess-03.jpg" alt="Platzhalter: cyan und pinke Linien auf Schwarz, Zeichnung">
+        </figure>
+        <div class="collage__note collage__item" style="--x: 22%; --y: 54%; --w: 22%; --r: 2deg" aria-label="Verschiebbar: Notiz">
+          [Notiz · Recherche · Regeln des Experiments]
+        </div>
+        <div class="collage__note collage__item" style="--x: 58%; --y: 58%; --w: 16%; --r: -4deg" aria-label="Verschiebbar: verworfene Idee">
+          [verworfene Idee]
+        </div>
+      </div>
+    </section>
+
+    <nav class="pager" data-pager aria-label="Projektnavigation"></nav>
+
+  </main>
+
+  <footer data-component="footer"></footer>
+
+</body>
+</html>

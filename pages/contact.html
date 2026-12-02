@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontakt — Dein Name</title>
+  <meta name="description" content="Kontakt zur Künstlerin per E-Mail und über Social-Media-Profile. [Platzhalter – eigene Beschreibung einsetzen]">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/images/site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../data.js"></script>
+  <script src="../script.js"></script>
+</head>
+<body data-page="contact">
+
+  <header data-component="header"></header>
+
+  <main id="main" class="page">
+    <h1 class="page__title">Kontakt</h1>
+
+    <div class="page__grid">
+
+      <!-- E-Mail: Adresse kommt zentral aus data.js (site.email). Der Text hier ist nur der Platzhalter-Standard. -->
+      <p class="contact__mail">
+        <a href="mailto:deine-adresse@example.org" data-email>deine-adresse@example.org</a>
+      </p>
+
+      <!-- Social-Links: kommen zentral aus data.js (social) -->
+      <div class="contact__links">
+        <h2 class="visually-hidden">Profile</h2>
+        <ul data-social>
+          <li><a href="#"><span>Instagram</span><span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+
+    </div>
+  </main>
+
+  <footer data-component="footer"></footer>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     PROJEKTSEITE · Typ: FOTOGRAFIE
+     Gleiches Grundgerüst wie alle Projektseiten, nur die Bühne unterscheidet sich:
+     eine freie Bildstrecke mit unterschiedlichen Größen und Überlagerungen.
+     ========================================================================== -->
+<html lang="de" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arbeitstitel 02 — Dein Name</title>
+  <meta name="description" content="Arbeitstitel 02 (Fotografie, 20XX) von Dein Name. [Platzhalter – eigene Beschreibung einsetzen]">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/images/site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../data.js"></script>
+  <script src="../script.js"></script>
+</head>
+<body data-page="project" data-project="projekt-02">
+
+  <header data-component="header"></header>
+
+  <main id="main" class="project">
+
+    <section class="project__head" aria-labelledby="project-title">
+      <h1 class="project__title" id="project-title">Arbeitstitel 02</h1>
+      <ul class="project__meta">
+        <li>20XX</li>
+        <li>Fotografie</li>
+        <li>[Technik · Format]</li>
+      </ul>
+    </section>
+
+    <!-- ===== BÜHNE: Bildstrecke ===========================================
+         Positionierung pro Bild über Variablen im style-Attribut:
+           --c   Spalten am Desktop (12er-Raster), z. B. "6 / span 7"
+           --cm  Spalten am Smartphone (6er-Raster)
+           --y   vertikaler Versatz (negativ = überlappt das Bild darüber)
+           --z   Ebene, --rot Drehung -->
+    <section class="stage" aria-label="Fotografien">
+      <div class="free-grid">
+        <!-- ▼ HIER EIGENE FOTOS (Dateien in assets/images/projekt-02/ ersetzen) -->
+        <figure class="piece" style="--c: 1 / span 5; --cm: 1 / span 5">
+          <img src="../assets/images/projekt-02/cover.jpg" alt="Platzhalter: Hochformat, organische Oberfläche in Pink, Grün und Weiß" loading="lazy">
+        </figure>
+        <figure class="piece" style="--c: 6 / span 7; --cm: 2 / span 5; --y: 8vw">
+          <img src="../assets/images/projekt-02/foto-02.jpg" alt="Platzhalter: Querformat, Cyan und Blau mit grünen Einschlüssen" loading="lazy">
+        </figure>
+        <figure class="piece" style="--c: 3 / span 3; --cm: 1 / span 3; --y: -10vw; --z: 2; --rot: -2deg">
+          <img src="../assets/images/projekt-02/foto-03.jpg" alt="Platzhalter: Quadrat, glühende rote und gelbe Strukturen" loading="lazy">
+        </figure>
+        <figure class="piece" style="--c: 8 / span 4; --cm: 3 / span 4; --y: 4vw">
+          <img src="../assets/images/projekt-02/foto-04.jpg" alt="Platzhalter: schmales Hochformat in Rot, Pink und Blau" loading="lazy">
+          <figcaption>20XX</figcaption>
+        </figure>
+        <figure class="piece" style="--c: 2 / span 10; --cm: 1 / -1">
+          <img src="../assets/images/projekt-02/foto-05.jpg" alt="Platzhalter: Panorama in giftgrünen und schwarzen Wellen" loading="lazy">
+        </figure>
+        <figure class="piece" style="--c: 6 / span 4; --cm: 2 / span 4; --y: -8vw; --z: 2; --rot: 2deg">
+          <img src="../assets/images/projekt-02/foto-06.jpg" alt="Platzhalter: Hochformat in Blau, Weiß und Cyan" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section class="process" aria-labelledby="process-title">
+      <h2 class="section-label" id="process-title"><span>Entstehung</span><span>Elemente verschiebbar</span></h2>
+      <div class="collage" data-collage>
+        <!-- ▼ HIER EIGENES MATERIAL -->
+        <figure class="collage__item" style="--x: 6%; --y: 10%; --w: 28%; --r: -3deg" aria-label="Verschiebbar: Kontaktbogen-Ausschnitt">
+          <img src="../assets/images/projekt-02/prozess-01.jpg" alt="Platzhalter: pinke und cyanfarbene Höhenlinien auf Schwarz, Ausschnitt eines Kontaktbogens">
+        </figure>
+        <figure class="collage__item" style="--x: 40%; --y: 18%; --w: 20%; --r: 2deg" aria-label="Verschiebbar: Farbstudie">
+          <img src="../assets/images/projekt-02/prozess-02.jpg" alt="Platzhalter: Farbstudie in Pink und Rot mit harten Kanten">
+        </figure>
+        <div class="collage__note collage__item" style="--x: 66%; --y: 6%; --w: 22%; --r: -2deg" aria-label="Verschiebbar: Notiz">
+          [Notiz zur Aufnahme: Ort · Licht · Idee]
+        </div>
+        <figure class="collage__item" data-shape="round" style="--x: 14%; --y: 56%; --w: 22%" aria-label="Verschiebbar: Detail">
+          <img src="../assets/images/projekt-02/prozess-03.jpg" alt="Platzhalter: rote Linienstruktur auf Weiß, runder Ausschnitt">
+        </figure>
+        <figure class="collage__item" style="--x: 52%; --y: 54%; --w: 24%; --r: 3deg" aria-label="Verschiebbar: Probeabzug">
+          <img src="../assets/images/projekt-02/foto-03.jpg" alt="Platzhalter: Probeabzug in Rot und Gelb">
+        </figure>
+      </div>
+    </section>
+
+    <nav class="pager" data-pager aria-label="Projektnavigation"></nav>
+
+  </main>
+
+  <footer data-component="footer"></footer>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- data-root="" = Pfad zum Hauptordner. Auf Seiten in Unterordnern steht dort "../" -->
+<html lang="de" data-root="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dein Name — Arbeiten</title>
+  <meta name="description" content="Digitaler Ausstellungsraum: Fotografie, Video, Malerei, Skulptur und Installation. [Platzhalter – eigene Beschreibung einsetzen]">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/images/site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <!-- Reihenfolge wichtig: erst data.js (Inhalte), dann script.js (Verhalten).
+       Beide ohne "defer", damit die gewählte Hintergrundfarbe vor dem ersten Rendern gesetzt wird. -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</head>
+<body data-page="home">
+
+  <!-- Navigation: wird zentral von script.js eingesetzt (Inhalte in data.js) -->
+  <header data-component="header"></header>
+
+  <main id="main">
+
+    <!-- ===== OPENER: Fullscreen-Video =====================================
+         Startet automatisch, stumm, in Endlosschleife.
+         Play/Pause, Ton und Timeline setzt script.js automatisch ein. -->
+    <section class="opener" aria-label="Videoeröffnung">
+      <div class="player" data-player="opener">
+
+        <!-- ▼▼▼ HIER DEIN VIDEO EINSETZEN ▼▼▼
+             Datei ersetzen: assets/videos/opener.mp4  (oder Pfad unten ändern)
+             Tipp: H.264/MP4, ca. 1920×1080, Tonspur optional,
+             Keyframe alle 0,5 s für flüssiges Spulen (siehe README.md). -->
+        <video id="opener-video"
+               autoplay muted loop playsinline preload="auto"
+               poster="assets/images/site/video-poster.jpg"
+               aria-label="Experimenteller Zusammenschnitt meiner Arbeiten (Platzhaltervideo: fließende Neonfarben)">
+          <source src="assets/videos/opener.mp4" type="video/mp4">
+        </video>
+        <!-- ▲▲▲ -->
+
+        <!-- Enter-Button: script.js setzt ihn in die Bedienleiste des Players -->
+        <a class="player__extra" href="#works">Enter ↓</a>
+      </div>
+
+      <!-- Name, folgt dem Cursor (Text kommt aus data.js) -->
+      <div class="cursor-name" aria-hidden="true"></div>
+    </section>
+
+    <!-- ===== WERKÜBERSICHT ================================================
+         Wird aus der Projektliste in data.js erzeugt. -->
+    <section class="works" id="works" aria-labelledby="works-title">
+      <h2 class="works__label" id="works-title"><span>Arbeiten <span data-works-count></span></span></h2>
+      <div class="works__grid" data-works></div>
+    </section>
+
+  </main>
+
+  <footer data-component="footer"></footer>
+
+</body>
+</html>

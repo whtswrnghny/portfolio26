@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     PROJEKTSEITE · Typ: MALEREI
+     Gleiches Grundgerüst, Bühne wie eine Galeriewand: Werke einzeln und groß,
+     dazu runde „Lupen“ auf die Materialität (Detailausschnitte).
+     ========================================================================== -->
+<html lang="de" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arbeitstitel 03 — Dein Name</title>
+  <meta name="description" content="Arbeitstitel 03 (Malerei, 20XX) von Dein Name. [Platzhalter – eigene Beschreibung einsetzen]">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/images/site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../data.js"></script>
+  <script src="../script.js"></script>
+</head>
+<body data-page="project" data-project="projekt-03">
+
+  <header data-component="header"></header>
+
+  <main id="main" class="project">
+
+    <section class="project__head" aria-labelledby="project-title">
+      <h1 class="project__title" id="project-title">Arbeitstitel 03</h1>
+      <ul class="project__meta">
+        <li>20XX</li>
+        <li>Malerei</li>
+        <li>[Technik · Maße]</li>
+      </ul>
+    </section>
+
+    <!-- ===== BÜHNE: Galeriewand ===========================================
+         Jedes Werk ist ein <figure class="hang">. Ausrichtung über --align:
+         flex-start (links) · center · flex-end (rechts). -->
+    <section class="stage stage--painting" aria-label="Gemälde">
+      <!-- ▼ HIER EIGENE GEMÄLDE (assets/images/projekt-03/) -->
+      <figure class="hang" style="--align: flex-start">
+        <img src="../assets/images/projekt-03/malerei-01.jpg" alt="Platzhalter: Hochformat, dick aufgetragene Farbe in Pink, Rot, Gelb und Cyan mit sichtbaren Pinselspuren" loading="lazy">
+        <figcaption>[Titel] · [Technik] · [Maße] · 20XX</figcaption>
+      </figure>
+
+      <figure class="hang" style="--align: flex-end">
+        <img src="../assets/images/projekt-03/malerei-02.jpg" alt="Platzhalter: Querformat, Giftgrün und Blau in breiten Pinselzügen" loading="lazy">
+        <figcaption>[Titel] · [Technik] · [Maße] · 20XX</figcaption>
+      </figure>
+
+      <figure class="hang" style="--align: center">
+        <img src="../assets/images/projekt-03/malerei-03.jpg" alt="Platzhalter: Quadrat, tiefes Blau mit pinken und violetten Schichten" loading="lazy">
+        <figcaption>[Titel] · [Technik] · [Maße] · 20XX</figcaption>
+      </figure>
+
+      <!-- Materialität: Detailausschnitte als runde Lupen -->
+      <div class="loupes">
+        <figure class="loupe">
+          <img src="../assets/images/projekt-03/detail-01.jpg" alt="Platzhalter: Detailausschnitt der Farboberfläche, Pinselstruktur" loading="lazy">
+          <figcaption>Detail</figcaption>
+        </figure>
+        <figure class="loupe" style="--s: clamp(120px, 18vw, 260px)">
+          <img src="../assets/images/projekt-03/detail-02.jpg" alt="Platzhalter: Detailausschnitt in Grün und Cyan" loading="lazy">
+          <figcaption>Detail</figcaption>
+        </figure>
+        <figure class="loupe" style="--s: clamp(170px, 28vw, 400px)">
+          <img src="../assets/images/projekt-03/detail-03.jpg" alt="Platzhalter: Detailausschnitt in Blau und Pink" loading="lazy">
+          <figcaption>Detail</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="process" aria-labelledby="process-title">
+      <h2 class="section-label" id="process-title"><span>Entstehung</span><span>Elemente verschiebbar</span></h2>
+      <div class="collage" data-collage>
+        <!-- ▼ HIER EIGENES MATERIAL: Farbproben, Skizzen, Atelierfotos -->
+        <figure class="collage__item" style="--x: 5%; --y: 8%; --w: 28%; --r: -2deg" aria-label="Verschiebbar: Kompositionsskizze">
+          <img src="../assets/images/projekt-03/prozess-01.jpg" alt="Platzhalter: blaue und pinke Linienskizze auf Papier, Kompositionsstudie">
+        </figure>
+        <figure class="collage__item" style="--x: 42%; --y: 12%; --w: 20%; --r: 3deg" aria-label="Verschiebbar: Farbprobe">
+          <img src="../assets/images/projekt-03/prozess-02.jpg" alt="Platzhalter: Farbprobe in Pink und Grün mit Pinselstruktur">
+        </figure>
+        <div class="collage__note collage__item" style="--x: 68%; --y: 8%; --w: 22%; --r: -2deg" aria-label="Verschiebbar: Notiz">
+          [Notiz · Pigmente · Schichten · Materialien]
+        </div>
+        <figure class="collage__item" data-shape="round" style="--x: 18%; --y: 52%; --w: 24%" aria-label="Verschiebbar: Farbexperiment">
+          <img src="../assets/images/projekt-03/prozess-03.jpg" alt="Platzhalter: runder Ausschnitt, rot-gelbe Farbflächen">
+        </figure>
+        <figure class="collage__item" style="--x: 54%; --y: 50%; --w: 26%; --r: 2deg" aria-label="Verschiebbar: Zwischenstand">
+          <img src="../assets/images/projekt-03/malerei-03.jpg" alt="Platzhalter: Zwischenstand eines Gemäldes in Blau und Pink">
+        </figure>
+      </div>
+    </section>
+
+    <nav class="pager" data-pager aria-label="Projektnavigation"></nav>
+
+  </main>
+
+  <footer data-component="footer"></footer>
+
+</body>
+</html>
