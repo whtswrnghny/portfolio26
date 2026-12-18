@@ -17,12 +17,12 @@
      id        Dateiname der Projektseite ohne .html (klein, ohne Leerzeichen)
      title     Titel                year / medium / place   Angaben unter dem Titel
      text      optional: Kurzbeschreibung (2–4 Sätze)
-     tags      farbige Etiketten. Farben: violet, green, orange, pink, yellow, blue
+     tags      farbige Etiketten. Farben: violet, green, orange, pink, mint, yellow, blue
      preview   Reihe auf Startseite + Index. Bild: { src, w, h, alt }
                Video: { video, poster, w, h, alt }  (kurz, stumm, in Schleife)
      film      optional: Hauptfilm auf der Projektseite { src, poster, w, h }
      shorts    optional: kurze Clips als verschiebbare Fenster { src, poster, title }
-     stills    optional: Bilder der Galerie auf der Projektseite { src, w, h, alt }
+     stills    optional: Galerie auf der Projektseite. Bild { src, w, h, alt } oder Video { video, poster, w, h, alt }
                (w/h = Pixelmaße des Bildes; bestimmen das Seitenverhältnis)
 
    Alle Pfade sind relativ zum Hauptordner (dort, wo index.html liegt).
@@ -33,6 +33,7 @@ window.PORTFOLIO = {
   /* ---------- Allgemeines ---------------------------------------------- */
   site: {
     name: "Paula Walkenhorst",
+    link: "https://www.instagram.com/whtswrnghny/",   // Klick auf den Namen im Footer
     email: "hello@example.org"            // ◄ PLATZHALTER: deine E-Mail-Adresse (Kontaktseite)
   },
 
@@ -67,24 +68,32 @@ window.PORTFOLIO = {
 
   /* ---------- Social Links (Kontaktseite) ------------------------------ */
   social: [
-    { label: "Instagram", href: "#" },   // ◄ PLATZHALTER: eigene Links eintragen
-    { label: "Vimeo",     href: "#" }
+    { label: "Instagram", handle: "@whtswrnghny", href: "https://www.instagram.com/whtswrnghny/" }
   ],
 
   /* ---------- Projekte -------------------------------------------------- */
   /* Reihenfolge = Reihenfolge auf Startseite, Index und Vor/Zurück. */
   projects: [
     {
-      id: "pinknoise", title: "pinknoise", year: "2025", medium: "Video", place: "Brittany",
+      id: "pinknoise", title: "pinknoise", year: "2025", medium: "Video, Performance", place: "Brittany",
       text: "",   // ◄ HIER KURZBESCHREIBUNG (Englisch)
-      tags: [{ t: "VIDEO", c: "pink" }],
+      tags: [{ t: "VIDEO", c: "pink" }, { t: "PERFORMANCE", c: "mint" }],
+      // Reihe auf Startseite + Index: Shorts und Stills im Wechsel (short-10 ersetzt still-05)
       preview: [
-        { video: "assets/videos/pinknoise/preview.mp4", poster: "assets/images/pinknoise/preview-poster.jpg", w: 1280, h: 720, alt: "pinknoise, excerpt from the film" },
-        { src: "assets/images/pinknoise/still-01.jpg", w: 1230, h: 688,  alt: "pinknoise, video still: a face dissolving in red and pink" },
+        { video: "assets/videos/pinknoise/short-01.mp4", poster: "assets/images/pinknoise/poster-01.jpg", w: 1280, h: 720, alt: "pinknoise, short 01" },
+        { src: "assets/images/pinknoise/still-01.jpg", w: 1230, h: 688, alt: "pinknoise, video still: a face dissolving in red and pink" },
+        { video: "assets/videos/pinknoise/short-02.mp4", poster: "assets/images/pinknoise/poster-02.jpg", w: 1280, h: 720, alt: "pinknoise, short 02" },
         { src: "assets/images/pinknoise/still-02.jpg", w: 2400, h: 1358, alt: "pinknoise, video still: a bare foot on pink and turquoise sand" },
-        { src: "assets/images/pinknoise/still-03.jpg", w: 1744, h: 982,  alt: "pinknoise, video still: layered red and pink light over the sea" },
+        { video: "assets/videos/pinknoise/short-03.mp4", poster: "assets/images/pinknoise/poster-03.jpg", w: 1280, h: 720, alt: "pinknoise, short 03" },
+        { src: "assets/images/pinknoise/still-03.jpg", w: 1744, h: 982, alt: "pinknoise, video still: layered red and pink light over the sea" },
+        { video: "assets/videos/pinknoise/short-04.mp4", poster: "assets/images/pinknoise/poster-04.jpg", w: 1280, h: 720, alt: "pinknoise, short 04" },
         { src: "assets/images/pinknoise/still-04.jpg", w: 2400, h: 1344, alt: "pinknoise, video still: a face in blue light" },
-        { src: "assets/images/pinknoise/still-05.jpg", w: 2400, h: 1348, alt: "pinknoise, video still: a figure in pink on the rocks of the Breton coast" }
+        { video: "assets/videos/pinknoise/short-05.mp4", poster: "assets/images/pinknoise/poster-05.jpg", w: 1280, h: 720, alt: "pinknoise, short 05" },
+        { video: "assets/videos/pinknoise/short-10.mp4", poster: "assets/images/pinknoise/poster-10.jpg", w: 1280, h: 720, alt: "pinknoise: a figure in pink on the rocks of the Breton coast" },
+        { video: "assets/videos/pinknoise/short-06.mp4", poster: "assets/images/pinknoise/poster-06.jpg", w: 1280, h: 720, alt: "pinknoise, short 06" },
+        { video: "assets/videos/pinknoise/short-07.mp4", poster: "assets/images/pinknoise/poster-07.jpg", w: 1280, h: 720, alt: "pinknoise, short 07" },
+        { video: "assets/videos/pinknoise/short-08.mp4", poster: "assets/images/pinknoise/poster-08.jpg", w: 1280, h: 720, alt: "pinknoise, short 08" },
+        { video: "assets/videos/pinknoise/short-09.mp4", poster: "assets/images/pinknoise/poster-09.jpg", w: 1280, h: 720, alt: "pinknoise, short 09" }
       ],
       film: { src: "assets/videos/pinknoise/film.mp4", poster: "assets/images/pinknoise/film-poster.jpg", w: 1920, h: 1080 },
       shorts: [
@@ -94,14 +103,18 @@ window.PORTFOLIO = {
         { src: "assets/videos/pinknoise/short-04.mp4", poster: "assets/images/pinknoise/poster-04.jpg", title: "short04" },
         { src: "assets/videos/pinknoise/short-05.mp4", poster: "assets/images/pinknoise/poster-05.jpg", title: "short05" },
         { src: "assets/videos/pinknoise/short-06.mp4", poster: "assets/images/pinknoise/poster-06.jpg", title: "short06" },
-        { src: "assets/videos/pinknoise/short-07.mp4", poster: "assets/images/pinknoise/poster-07.jpg", title: "short07" }
+        { src: "assets/videos/pinknoise/short-07.mp4", poster: "assets/images/pinknoise/poster-07.jpg", title: "short07" },
+        { src: "assets/videos/pinknoise/short-08.mp4", poster: "assets/images/pinknoise/poster-08.jpg", title: "short08" },
+        { src: "assets/videos/pinknoise/short-09.mp4", poster: "assets/images/pinknoise/poster-09.jpg", title: "short09" },
+        { src: "assets/videos/pinknoise/short-10.mp4", poster: "assets/images/pinknoise/poster-10.jpg", title: "short10" }
       ],
+      // Galerie auf der Projektseite (Bilder und Videos möglich; short-10 ersetzt still-05)
       stills: [
-        { src: "assets/images/pinknoise/still-01.jpg", w: 1230, h: 688,  alt: "pinknoise, video still: a face dissolving in red and pink" },
+        { src: "assets/images/pinknoise/still-01.jpg", w: 1230, h: 688, alt: "pinknoise, video still: a face dissolving in red and pink" },
         { src: "assets/images/pinknoise/still-02.jpg", w: 2400, h: 1358, alt: "pinknoise, video still: a bare foot on pink and turquoise sand" },
-        { src: "assets/images/pinknoise/still-03.jpg", w: 1744, h: 982,  alt: "pinknoise, video still: layered red and pink light over the sea" },
+        { src: "assets/images/pinknoise/still-03.jpg", w: 1744, h: 982, alt: "pinknoise, video still: layered red and pink light over the sea" },
         { src: "assets/images/pinknoise/still-04.jpg", w: 2400, h: 1344, alt: "pinknoise, video still: a face in blue light" },
-        { src: "assets/images/pinknoise/still-05.jpg", w: 2400, h: 1348, alt: "pinknoise, video still: a figure in pink on the rocks of the Breton coast" }
+        { video: "assets/videos/pinknoise/short-10.mp4", poster: "assets/images/pinknoise/poster-10.jpg", w: 1280, h: 720, alt: "pinknoise: a figure in pink on the rocks of the Breton coast" }
       ]
     },
 

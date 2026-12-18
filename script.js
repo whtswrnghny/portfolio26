@@ -5,7 +5,7 @@
 
      1  Farbsystem (Hintergrundfarbe, Speicherung, Kontrast)  ← läuft sofort
      2  Header (Navigation, Farbrad), Footer, Kontaktdaten
-     3  Video-Player (Opener + Film auf Projektseiten)
+     3  Video-Player (Film auf Projektseiten)
      4  Startseite: Opener & Scroll-Hinweis
      5  Endlos-Reihen (Startseite, Index, Stills) & Hinweis „View project“
      6  Startseite & Index (aus data.js)
@@ -156,7 +156,9 @@
     }).join("");
     el.className = "site-footer";
     el.innerHTML =
-      '<span>© ' + new Date().getFullYear() + ' ' + esc(DATA.site.name) + '</span>' +
+      (DATA.site.link
+        ? '<a class="site-footer__name" href="' + esc(DATA.site.link) + '" target="_blank" rel="noopener">© ' + new Date().getFullYear() + ' ' + esc(DATA.site.name) + '</a>'
+        : '<span>© ' + new Date().getFullYear() + ' ' + esc(DATA.site.name) + '</span>') +
       '<nav aria-label="Legal"><ul>' + links + '</ul></nav>';
   }
 
@@ -167,7 +169,8 @@
     });
     var ul = document.querySelector("[data-social]");
     if (ul) ul.innerHTML = DATA.social.map(function (s) {
-      return '<li><a href="' + esc(s.href) + '" target="_blank" rel="noopener"><span>' + esc(s.label) + '</span>' + arrowSvg(-45) + '</a></li>';
+      return '<li><a href="' + esc(s.href) + '" target="_blank" rel="noopener"><span>' + esc(s.label) + '</span>' +
+        '<span class="contact__handle">' + esc(s.handle || "") + arrowSvg(-45) + '</span></a></li>';
     }).join("");
   }
 
@@ -208,8 +211,8 @@
      3  VIDEO-PLAYER
      Jedes Element mit [data-player] enthält ein <video>. Die Bedienelemente
      (Play/Pause, Ton, Timeline) werden hier automatisch eingesetzt.
-       data-player="opener"  Startseite: läuft stumm in Schleife
        data-player="film"    Projektseite: startet erst auf Klick, mit Ton
+     (Das Showreel der Startseite läuft ohne Bedienelemente, siehe 4.)
      ======================================================================== */
   var ICON_PLAY_PAUSE =
     '<svg viewBox="0 0 14 14" aria-hidden="true"><path class="i-a" d="M3 1.5v11l9-5.5z"/>' +
@@ -424,8 +427,13 @@
     var opener = document.querySelector(".opener");
     if (!opener) return;
     var header = document.querySelector(".site-header");
-    var playerEl = opener.querySelector("[data-player]");
-    var api = playerEl && playerEl._player;
+    var video = opener.querySelector("video");
+    if (video) { video.muted = true; video.loop = true; video.playsInline = true; }
+    function playOpener() { if (video) { var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); } }
+    document.addEventListener("visibilitychange", function () {
+      if (!video) return;
+      if (document.hidden) video.pause(); else if (!covered) playOpener();
+    });
 
     var cue = opener.querySelector(".scroll-cue");
     if (cue) {
@@ -442,13 +450,21 @@
     function onScroll() {
       ticking = false;
       var y = window.scrollY, vh = window.innerHeight;
-      if (header) header.classList.toggle("is-over-video", y < vh - header.offsetHeight - 4);
+      if (header) {
+        var over = y < vh - header.offsetHeight - 4;
+        header.classList.toggle("is-over-video", over);
+        // Farbrad gibt es erst bei den Projekten: offenes Feld über dem Video schließen
+        if (over) {
+          var panel = header.querySelector(".colors__panel");
+          if (panel && !panel.hidden) header.querySelector(".colors__toggle").click();
+        }
+      }
       if (cue) cue.classList.toggle("is-hidden", y > 40);
       var nowCovered = y >= vh - 2;
       if (nowCovered !== covered) {
         covered = nowCovered;
         opener.style.visibility = covered ? "hidden" : "";
-        if (api) api.setVisible(!covered);
+        if (video) { if (covered) video.pause(); else playOpener(); }
       }
     }
     window.addEventListener("scroll", function () {
@@ -672,7 +688,7 @@
     var i = findProject(document.body.dataset.project);
     if (i < 0) { main.innerHTML = '<p class="project__missing">Project not found. Check the id in data.js.</p>'; return; }
     var p = DATA.projects[i];
-    var stills = p.stills === "preview" ? (p.preview || []).filter(function (m) { return !m.video; }) : (p.stills || []);
+    var stills = p.stills === "preview" ? (p.preview || []).filter(function (m) { return !m.video; }) : (p.stills || []);   // Bilder und Videos
     var out = "";
 
     out += '<section class="project__head" aria-labelledby="project-title">' +
@@ -702,7 +718,7 @@
         '<div class="stills__body">' +
           '<div class="stills__strip" data-strip tabindex="0" role="group" aria-label="Stills, scroll sideways">' +
             stills.map(function (m, k) {
-              return '<button type="button" class="stills__item" data-index="' + k + '" style="--r:' + ratio(m) + '" aria-label="Open image ' + (k + 1) + ' full screen">' +
+              return '<button type="button" class="stills__item" data-index="' + k + '" style="--r:' + ratio(m) + '" aria-label="Open ' + (m.video ? "video " : "image ") + (k + 1) + ' full screen">' +
                 mediaHtml(m) + '</button>';
             }).join("") +
           '</div>' + arrowsHtml() +
@@ -919,16 +935,25 @@
     box.innerHTML =
       '<button type="button" class="lightbox__close" aria-label="Close">' + WIN_ICONS.close + '</button>' +
       '<button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Previous image">' + arrowSvg(180) + '</button>' +
-      '<figure class="lightbox__fig"><img alt=""></figure>' +
+      '<figure class="lightbox__fig"><img alt=""><video muted loop playsinline hidden></video></figure>' +
       '<button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Next image">' + arrowSvg(0) + '</button>' +
       '<span class="lightbox__count" aria-live="polite"></span>';
     document.body.appendChild(box);
-    var img = box.querySelector("img"), count = box.querySelector(".lightbox__count");
+    var img = box.querySelector("img"), vid = box.querySelector(".lightbox__fig video"), count = box.querySelector(".lightbox__count");
     var idx = 0, opener = null;
 
     function show(k) {
       idx = (k + items.length) % items.length;
-      img.src = ROOT + items[idx].src; img.alt = items[idx].alt || "";
+      var m = items[idx];
+      if (m.video) {
+        img.hidden = true; img.removeAttribute("src");
+        vid.hidden = false; vid.src = ROOT + m.video; vid.setAttribute("aria-label", m.alt || "");
+        if (m.poster) vid.poster = ROOT + m.poster;
+        var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {});
+      } else {
+        vid.pause(); vid.hidden = true; vid.removeAttribute("src");
+        img.hidden = false; img.src = ROOT + m.src; img.alt = m.alt || "";
+      }
       count.textContent = (idx + 1) + " / " + items.length;
     }
     function open(k, from) {
@@ -938,7 +963,7 @@
       box.querySelector(".lightbox__close").focus();
     }
     function close() {
-      box.classList.remove("is-on"); html.classList.remove("has-lightbox");
+      box.classList.remove("is-on"); html.classList.remove("has-lightbox"); vid.pause();
       setTimeout(function () { box.hidden = true; }, REDUCED ? 0 : 250);
       if (opener) opener.focus({ preventScroll: true });
     }
@@ -982,7 +1007,6 @@
     initWorks();
     initProjectIndex();
     initProjectPage();
-    document.querySelectorAll(".opener [data-player]").forEach(createPlayer);
     initOpener();
     observeAutoplay(document);
     initCursorLabel();
