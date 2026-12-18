@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="de" data-root="../">
+<html lang="en" data-root="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Über — Dein Name</title>
-  <meta name="description" content="Über die Künstlerin: Kurzbiografie, Ausbildung und künstlerischer Hintergrund. [Platzhalter – eigene Beschreibung einsetzen]">
+  <title>About — Paula Walkenhorst</title>
+  <meta name="description" content="About Paula Walkenhorst: biography, education and background.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="../assets/images/site/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
+  <!-- Reihenfolge wichtig: erst data.js (Inhalte), dann script.js (Verhalten). -->
   <script src="../data.js"></script>
   <script src="../script.js"></script>
 </head>
@@ -16,39 +17,34 @@
   <header data-component="header"></header>
 
   <main id="main" class="page">
-    <h1 class="page__title">Über</h1>
+    <h1 class="page__title">About</h1>
 
     <div class="page__grid">
 
-      <!-- ▼ HIER DEIN PORTRÄTFOTO: assets/images/site/portrait.jpg ersetzen (Hochformat 4:5 passt am besten) -->
+      <!-- ▼ BILD: assets/images/site/about.jpg (Seitenverhältnis wird übernommen) -->
       <figure class="about__portrait">
-        <img src="../assets/images/site/portrait.jpg" alt="Platzhalter: Porträtfoto der Künstlerin (organische Farbfläche als Stellvertreter)">
-        <figcaption>[Porträtfoto — Fotografin/Fotograf, Jahr]</figcaption>
+        <img src="../assets/images/site/about.jpg" width="2000" height="1333" alt="Paula Walkenhorst: three portraits layered with turquoise lace and pixel patterns">
       </figure>
 
-      <!-- ▼ ALLE TEXTE HIER SIND PLATZHALTER (grau hinterlegt) und durch eigene Inhalte zu ersetzen -->
+      <!-- ▼ ALLE GRAU HINTERLEGTEN TEXTE SIND PLATZHALTER -->
       <div class="about__text prose">
-        <h2>Kurzbiografie</h2>
-        <p><span class="ph">[Kurzbiografie: 3–5 Sätze zu dir und deiner künstlerischen Arbeit. Dieser Text ist ein Platzhalter.]</span></p>
+        <h2>Biography</h2>
+        <p><span class="ph">[Short biography: 3–5 sentences about you and your artistic practice.]</span></p>
 
-        <h2>Arbeitsfelder</h2>
+        <h2>Fields</h2>
         <ul>
-          <li>Fotografie</li>
-          <li>Video und Moving Image</li>
-          <li>Malerei</li>
-          <li>Skulptur und Objekt</li>
-          <li>Installation</li>
-          <li>Experimentelle und konzeptuelle Gestaltung</li>
+          <li>Video and moving image</li>
+          <li>Photography</li>
         </ul>
 
-        <h2>Ausbildung</h2>
+        <h2>Education</h2>
         <ul>
-          <li><span class="ph">[Jahr – Jahr]</span> <span class="ph">[Institution · Studiengang · Abschluss]</span></li>
-          <li><span class="ph">[Jahr – Jahr]</span> <span class="ph">[Institution · Studiengang · Abschluss]</span></li>
+          <li><span class="ph">[Year – Year]</span> <span class="ph">[Institution · Programme · Degree]</span></li>
+          <li><span class="ph">[Year – Year]</span> <span class="ph">[Institution · Programme · Degree]</span></li>
         </ul>
 
-        <h2>Künstlerischer Hintergrund</h2>
-        <p><span class="ph">[Optional: Ausstellungen, Stipendien, Auszeichnungen, Veröffentlichungen, Kooperationen.]</span></p>
+        <h2>Exhibitions &amp; screenings</h2>
+        <p><span class="ph">[Optional: exhibitions, screenings, grants, awards, publications, collaborations.]</span></p>
       </div>
 
     </div>

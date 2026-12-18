@@ -1,16 +1,14 @@
 <!DOCTYPE html>
-<!-- data-root="" = Pfad zum Hauptordner. Auf Seiten in Unterordnern steht dort "../" -->
-<html lang="de" data-root="">
+<html lang="en" data-root="">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dein Name — Arbeiten</title>
-  <meta name="description" content="Digitaler Ausstellungsraum: Fotografie, Video, Malerei, Skulptur und Installation. [Platzhalter – eigene Beschreibung einsetzen]">
+  <title>Paula Walkenhorst — Video & Photography</title>
+  <meta name="description" content="Paula Walkenhorst: video and photography.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/images/site/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <!-- Reihenfolge wichtig: erst data.js (Inhalte), dann script.js (Verhalten).
-       Beide ohne "defer", damit die gewählte Hintergrundfarbe vor dem ersten Rendern gesetzt wird. -->
+  <!-- Reihenfolge wichtig: erst data.js (Inhalte), dann script.js (Verhalten). -->
   <script src="data.js"></script>
   <script src="script.js"></script>
 </head>
@@ -21,37 +19,28 @@
 
   <main id="main">
 
-    <!-- ===== OPENER: Fullscreen-Video =====================================
+    <!-- ===== OPENER: Showreel im Vollbild ==================================
          Startet automatisch, stumm, in Endlosschleife.
          Play/Pause, Ton und Timeline setzt script.js automatisch ein. -->
-    <section class="opener" aria-label="Videoeröffnung">
+    <section class="opener" aria-label="Showreel">
       <div class="player" data-player="opener">
-
-        <!-- ▼▼▼ HIER DEIN VIDEO EINSETZEN ▼▼▼
-             Datei ersetzen: assets/videos/opener.mp4  (oder Pfad unten ändern)
-             Tipp: H.264/MP4, ca. 1920×1080, Tonspur optional,
-             Keyframe alle 0,5 s für flüssiges Spulen (siehe README.md). -->
+        <!-- ▼▼▼ HIER DEIN SHOWREEL: assets/videos/opener.mp4 ersetzen (gleicher Dateiname genügt) ▼▼▼ -->
         <video id="opener-video"
                autoplay muted loop playsinline preload="auto"
                poster="assets/images/site/video-poster.jpg"
-               aria-label="Experimenteller Zusammenschnitt meiner Arbeiten (Platzhaltervideo: fließende Neonfarben)">
+               aria-label="Showreel: excerpts from works by Paula Walkenhorst">
           <source src="assets/videos/opener.mp4" type="video/mp4">
         </video>
-        <!-- ▲▲▲ -->
-
-        <!-- Enter-Button: script.js setzt ihn in die Bedienleiste des Players -->
-        <a class="player__extra" href="#works">Enter ↓</a>
       </div>
-
-      <!-- Name, folgt dem Cursor (Text kommt aus data.js) -->
-      <div class="cursor-name" aria-hidden="true"></div>
+      <!-- Feiner Pfeil: zeigt, dass es nach unten weitergeht -->
+      <a class="scroll-cue" href="#works" aria-label="Scroll down to the projects"></a>
     </section>
 
-    <!-- ===== WERKÜBERSICHT ================================================
+    <!-- ===== PROJEKTE: ein Projekt pro Bildschirm ===========================
          Wird aus der Projektliste in data.js erzeugt. -->
-    <section class="works" id="works" aria-labelledby="works-title">
-      <h2 class="works__label" id="works-title"><span>Arbeiten <span data-works-count></span></span></h2>
-      <div class="works__grid" data-works></div>
+    <section class="works" id="works" aria-label="Projects">
+      <div data-works></div>
+      <div class="works__end"><a href="pages/index.html">Go to index</a></div>
     </section>
 
   </main>
