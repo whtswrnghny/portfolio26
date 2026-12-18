@@ -20,7 +20,7 @@
      tags      farbige Etiketten. Farben: violet, green, orange, pink, mint, yellow, blue
      preview   Reihe auf Startseite + Index. Bild: { src, w, h, alt }
                Video: { video, poster, w, h, alt }  (kurz, stumm, in Schleife)
-     film      optional: Hauptfilm auf der Projektseite { src, poster, w, h }
+     film      optional: Hauptfilm auf der Projektseite { src (MP4), webm (optional), poster, w, h }
      shorts    optional: kurze Clips als verschiebbare Fenster { src, poster, title }
      stills    optional: Galerie auf der Projektseite. Bild { src, w, h, alt } oder Video { video, poster, w, h, alt }
                (w/h = Pixelmaße des Bildes; bestimmen das Seitenverhältnis)
@@ -115,6 +115,45 @@ window.PORTFOLIO = {
         { src: "assets/images/pinknoise/still-03.jpg", w: 1744, h: 982, alt: "pinknoise, video still: layered red and pink light over the sea" },
         { src: "assets/images/pinknoise/still-04.jpg", w: 2400, h: 1344, alt: "pinknoise, video still: a face in blue light" },
         { video: "assets/videos/pinknoise/short-10.mp4", poster: "assets/images/pinknoise/poster-10.jpg", w: 1280, h: 720, alt: "pinknoise: a figure in pink on the rocks of the Breton coast" }
+      ]
+    },
+
+    {
+      id: "algae", title: "algae", year: "", medium: "Video", place: "",   // ◄ Jahr und Ort ergänzen
+      text: "",   // ◄ HIER KURZBESCHREIBUNG (Englisch)
+      tags: [{ t: "VIDEO", c: "pink" }],
+      // Reihe auf Startseite + Index: Loops aus dem Film und Stills im Wechsel
+      preview: [
+        { video: "assets/videos/algae/short-01.mp4", poster: "assets/images/algae/poster-01.jpg", w: 1280, h: 720, alt: "algae, short 01" },
+        { src: "assets/images/algae/still-01.jpg", w: 1286, h: 724, alt: "algae, video still 01: glowing green algae fibres" },
+        { video: "assets/videos/algae/short-02.mp4", poster: "assets/images/algae/poster-02.jpg", w: 1280, h: 720, alt: "algae, short 02" },
+        { src: "assets/images/algae/still-02.jpg", w: 1286, h: 724, alt: "algae, video still 02: glowing green algae fibres" },
+        { video: "assets/videos/algae/short-03.mp4", poster: "assets/images/algae/poster-03.jpg", w: 1280, h: 720, alt: "algae, short 03" },
+        { src: "assets/images/algae/still-03.jpg", w: 1286, h: 724, alt: "algae, video still 03: glowing green algae fibres" },
+        { video: "assets/videos/algae/short-04.mp4", poster: "assets/images/algae/poster-04.jpg", w: 1280, h: 720, alt: "algae, short 04" },
+        { src: "assets/images/algae/still-04.jpg", w: 1286, h: 724, alt: "algae, video still 04: glowing green algae fibres" },
+        { video: "assets/videos/algae/short-05.mp4", poster: "assets/images/algae/poster-05.jpg", w: 1280, h: 720, alt: "algae, short 05" },
+        { src: "assets/images/algae/still-05.jpg", w: 1286, h: 724, alt: "algae, video still 05: glowing green algae fibres" },
+        { video: "assets/videos/algae/short-06.mp4", poster: "assets/images/algae/poster-06.jpg", w: 1280, h: 720, alt: "algae, short 06" },
+        { src: "assets/images/algae/still-06.jpg", w: 1286, h: 724, alt: "algae, video still 06: glowing green algae fibres" }
+      ],
+      // Ganzer Film (15:37 Min.): WebM für moderne Browser, MP4 als Ersatz für ältere Apple-Geräte
+      film: { webm: "assets/videos/algae/film.webm", src: "assets/videos/algae/film.mp4", poster: "assets/images/algae/film-poster.jpg", w: 1280, h: 720 },
+      shorts: [
+        { src: "assets/videos/algae/short-01.mp4", poster: "assets/images/algae/poster-01.jpg", title: "short01" },
+        { src: "assets/videos/algae/short-02.mp4", poster: "assets/images/algae/poster-02.jpg", title: "short02" },
+        { src: "assets/videos/algae/short-03.mp4", poster: "assets/images/algae/poster-03.jpg", title: "short03" },
+        { src: "assets/videos/algae/short-04.mp4", poster: "assets/images/algae/poster-04.jpg", title: "short04" },
+        { src: "assets/videos/algae/short-05.mp4", poster: "assets/images/algae/poster-05.jpg", title: "short05" },
+        { src: "assets/videos/algae/short-06.mp4", poster: "assets/images/algae/poster-06.jpg", title: "short06" }
+      ],
+      stills: [
+        { src: "assets/images/algae/still-01.jpg", w: 1286, h: 724, alt: "algae, video still 01: glowing green algae fibres" },
+        { src: "assets/images/algae/still-02.jpg", w: 1286, h: 724, alt: "algae, video still 02: glowing green algae fibres" },
+        { src: "assets/images/algae/still-03.jpg", w: 1286, h: 724, alt: "algae, video still 03: glowing green algae fibres" },
+        { src: "assets/images/algae/still-04.jpg", w: 1286, h: 724, alt: "algae, video still 04: glowing green algae fibres" },
+        { src: "assets/images/algae/still-05.jpg", w: 1286, h: 724, alt: "algae, video still 05: glowing green algae fibres" },
+        { src: "assets/images/algae/still-06.jpg", w: 1286, h: 724, alt: "algae, video still 06: glowing green algae fibres" }
       ]
     },
 

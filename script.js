@@ -627,6 +627,8 @@
     }).join("") + '</span>';
   }
 
+  function yearHtml(p) { return p.year ? ' <span class="work__year">(' + esc(p.year) + ')</span>' : ""; }
+
   /* Startseite: pro Projekt eine seitlich endlos scrollbare Reihe in voller Höhe */
   function initWorks() {
     var box = document.querySelector("[data-works]");
@@ -635,7 +637,7 @@
       var href = projectUrl(p);
       return '<article class="work" aria-label="' + esc(p.title) + '">' +
         '<div class="work__head">' +
-          '<a class="work__title" href="' + href + '">' + esc(p.title) + ' <span class="work__year">(' + esc(p.year) + ')</span></a>' +
+          '<a class="work__title" href="' + href + '">' + esc(p.title) + yearHtml(p) + '</a>' +
           tagsHtml(p) +
           '<a class="work__view" href="' + href + '">View project</a>' +
         '</div>' +
@@ -658,7 +660,7 @@
     list.innerHTML = DATA.projects.map(function (p) {
       var href = projectUrl(p);
       return '<li class="index__row">' +
-        '<a class="index__who" href="' + href + '"><span class="title">' + esc(p.title) + '</span> <span class="work__year">(' + esc(p.year) + ')</span></a>' +
+        '<a class="index__who" href="' + href + '"><span class="title">' + esc(p.title) + '</span>' + yearHtml(p) + '</a>' +
         '<div class="index__body" data-cursor-label="View project">' +
           '<div class="index__thumbs" data-strip tabindex="0" role="group" aria-label="' + esc(p.title) + ': images, scroll sideways">' +
             (p.preview || []).map(function (m) {
@@ -701,7 +703,9 @@
       out += '<section class="film" aria-label="Film">' +
         '<div class="player player--film" data-player="film" style="--r:' + ratio(p.film) + '">' +
           '<video playsinline preload="metadata"' + (p.film.poster ? ' poster="' + ROOT + esc(p.film.poster) + '"' : "") +
-          ' aria-label="' + esc(p.title) + ', film"><source src="' + ROOT + esc(p.film.src) + '" type="video/mp4"></video>' +
+          ' aria-label="' + esc(p.title) + ', film">' +
+          (p.film.webm ? '<source src="' + ROOT + esc(p.film.webm) + '" type="video/webm">' : "") +
+          '<source src="' + ROOT + esc(p.film.src) + '" type="video/mp4"></video>' +
         '</div></section>';
     }
 
