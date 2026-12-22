@@ -503,6 +503,9 @@ html { scroll-snap-type: y proximity; }
   font: 13px/1.4 var(--sans); color: var(--ink-soft);
 }
 .project__text { flex-basis: 100%; max-width: 62ch; margin: 8px 0 0; font-size: 15px; line-height: 1.6; }
+.project__about { padding: clamp(28px, 4vw, 56px) var(--gutter) 0; }
+.project__about .project__text { margin: 0; }
+.stills--more { padding-top: 0; }
 
 /* ---- Film ---------------------------------------------------------------- */
 .film { padding: 0 var(--gutter); }
@@ -558,7 +561,7 @@ html { scroll-snap-type: y proximity; }
 .win.is-sound .win__btn--sound .i-a { display: none; }
 .win.is-sound .win__btn--sound .i-b { display: block; }
 .win__body { background: #000; }
-.win__body video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.win__body video { display: block; width: 100%; height: auto; aspect-ratio: var(--r, 16 / 9); object-fit: cover; }
 .win.is-min .win__body, .win.is-min .win__resize { display: none; }
 .win.is-min .win__bar { border-bottom: 0; }
 .win.is-closed { display: none; }
@@ -707,6 +710,7 @@ html { scroll-snap-type: y proximity; }
   .windows__desk { height: auto !important; display: flex; flex-direction: column; gap: 14px; }
   .win { position: relative; left: auto !important; top: auto !important; width: 100% !important; z-index: 1 !important; }
   .win__bar { cursor: default; height: 34px; }
+  .win:not(.is-max) .win__body video { max-height: 75vh; }
   .win__btn { width: 30px; height: 30px; }
   .win__btn[data-win="min"], .win__resize { display: none; }
   .win.is-max { left: 0 !important; right: 0; top: var(--header-h) !important; bottom: 0; }

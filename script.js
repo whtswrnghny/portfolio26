@@ -696,7 +696,7 @@
     out += '<section class="project__head" aria-labelledby="project-title">' +
       '<h1 class="project__title" id="project-title">' + esc(p.title) + '</h1>' +
       '<ul class="project__meta">' + [p.year, p.medium, p.place].filter(Boolean).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' +
-      (p.text ? '<p class="project__text">' + esc(p.text) + '</p>' : "") +
+      (p.text && !p.film ? '<p class="project__text">' + esc(p.text) + '</p>' : "") +
     '</section>';
 
     if (p.film) {
@@ -707,6 +707,8 @@
           (p.film.webm ? '<source src="' + ROOT + esc(p.film.webm) + '" type="video/webm">' : "") +
           '<source src="' + ROOT + esc(p.film.src) + '" type="video/mp4"></video>' +
         '</div></section>';
+      // Mit Film steht der Text unter dem Film
+      if (p.text) out += '<section class="project__about" aria-label="About the work"><p class="project__text">' + esc(p.text) + '</p></section>';
     }
 
     if (p.shorts && p.shorts.length) {
@@ -717,17 +719,19 @@
       '</section>';
     }
 
-    if (stills.length) {
-      out += '<section class="stills" aria-label="Stills">' +
+    // Galerien: stills (1) und optional stills2 (2)
+    var galleries = [stills, p.stills2 || []].filter(function (g) { return g.length; });
+    galleries.forEach(function (g, n) {
+      out += '<section class="stills' + (n ? ' stills--more' : '') + '" aria-label="' + (n ? 'Gallery ' + (n + 1) : 'Stills') + '">' +
         '<div class="stills__body">' +
-          '<div class="stills__strip" data-strip tabindex="0" role="group" aria-label="Stills, scroll sideways">' +
-            stills.map(function (m, k) {
+          '<div class="stills__strip" data-strip tabindex="0" role="group" aria-label="Gallery, scroll sideways">' +
+            g.map(function (m, k) {
               return '<button type="button" class="stills__item" data-index="' + k + '" style="--r:' + ratio(m) + '" aria-label="Open ' + (m.video ? "video " : "image ") + (k + 1) + ' full screen">' +
                 mediaHtml(m) + '</button>';
             }).join("") +
           '</div>' + arrowsHtml() +
         '</div></section>';
-    }
+    });
 
     out += '<nav class="pager" aria-label="Project navigation"></nav>';
     main.innerHTML = out;
@@ -746,8 +750,7 @@
     main.querySelectorAll("[data-player]").forEach(createPlayer);
     var win = main.querySelector("[data-windows]");
     if (win) initWindows(win);
-    var st = main.querySelector(".stills__body");
-    if (st) { initStrip(st); initLightbox(st, stills); }
+    main.querySelectorAll(".stills__body").forEach(function (st, n) { initStrip(st); initLightbox(st, galleries[n]); });
   }
 
 
@@ -773,7 +776,7 @@
 
   function windowHtml(s, k) {
     var t = esc(s.title || ("short" + ("0" + (k + 1)).slice(-2)));
-    return '<div class="win" data-k="' + k + '" role="group" aria-label="' + t + '">' +
+    return '<div class="win" data-k="' + k + '"' + (s.w && s.h ? ' style="--r:' + (s.w / s.h).toFixed(4) + '" data-r="' + (s.w / s.h).toFixed(4) + '"' : '') + ' role="group" aria-label="' + t + '">' +
       '<div class="win__bar">' +
         '<span class="win__title">' + t + '</span>' +
         '<span class="win__btns">' +
@@ -803,7 +806,8 @@
     function layout() {
       state = wins.map(function (w, k) {
         var L = WIN_LAYOUT[k % WIN_LAYOUT.length], lap = Math.floor(k / WIN_LAYOUT.length);
-        return { x: L[0] / 100, y: (L[1] + lap * 64) / 100, w: L[2] / 100 };
+        var r = +w.dataset.r || 16 / 9, f = r < 16 / 9 ? Math.sqrt(r / (16 / 9)) : 1;   // Hochformat schmaler
+        return { x: L[0] / 100, y: (L[1] + lap * 64) / 100, w: L[2] * f / 100 };
       });
     }
     function place() {
