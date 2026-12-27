@@ -77,25 +77,22 @@ window.PORTFOLIO = {
     {
       id: "pinknoise", title: "pinknoise", year: "2025", medium: "Video, Performance", place: "Brittany",
       // Hinweis über dem Film (Flackern)
-      warning: "Warning: this video contains flickering light and flashing images that may affect viewers with photosensitive epilepsy.",
+      warning: "This film contains flickering light and flashing images that may affect viewers with photosensitive epilepsy.",
       text: "",   // ◄ HIER KURZBESCHREIBUNG (Englisch)
       tags: [{ t: "VIDEO", c: "pink" }, { t: "PERFORMANCE", c: "mint" }],
-      // Reihe auf Startseite + Index: Shorts und Stills im Wechsel (short-10 ersetzt still-05)
+      // Reihe auf Startseite + Index: nur Videos, von klar zu abstrakt
+      // (Landschaft → abwechselnd Unterwasser / Selbstporträt)
       preview: [
-        { video: "assets/videos/pinknoise/short-01.mp4", poster: "assets/images/pinknoise/poster-01.jpg", w: 1280, h: 720, alt: "pinknoise, short 01" },
-        { src: "assets/images/pinknoise/still-01.jpg", w: 1230, h: 688, alt: "pinknoise, video still: a face dissolving in red and pink" },
-        { video: "assets/videos/pinknoise/short-02.mp4", poster: "assets/images/pinknoise/poster-02.jpg", w: 1280, h: 720, alt: "pinknoise, short 02" },
-        { src: "assets/images/pinknoise/still-02.jpg", w: 2400, h: 1358, alt: "pinknoise, video still: a bare foot on pink and turquoise sand" },
-        { video: "assets/videos/pinknoise/short-03.mp4", poster: "assets/images/pinknoise/poster-03.jpg", w: 1280, h: 720, alt: "pinknoise, short 03" },
-        { src: "assets/images/pinknoise/still-03.jpg", w: 1744, h: 982, alt: "pinknoise, video still: layered red and pink light over the sea" },
-        { video: "assets/videos/pinknoise/short-04.mp4", poster: "assets/images/pinknoise/poster-04.jpg", w: 1280, h: 720, alt: "pinknoise, short 04" },
-        { src: "assets/images/pinknoise/still-04.jpg", w: 2400, h: 1344, alt: "pinknoise, video still: a face in blue light" },
-        { video: "assets/videos/pinknoise/short-05.mp4", poster: "assets/images/pinknoise/poster-05.jpg", w: 1280, h: 720, alt: "pinknoise, short 05" },
+        { video: "assets/videos/pinknoise/opening.mp4", poster: "assets/images/pinknoise/opening-poster.jpg", w: 1280, h: 720, alt: "pinknoise: the first 37 seconds of the film, a figure in pink climbing the rocks" },
         { video: "assets/videos/pinknoise/short-10.mp4", poster: "assets/images/pinknoise/poster-10.jpg", w: 1280, h: 720, alt: "pinknoise: a figure in pink on the rocks of the Breton coast" },
-        { video: "assets/videos/pinknoise/short-06.mp4", poster: "assets/images/pinknoise/poster-06.jpg", w: 1280, h: 720, alt: "pinknoise, short 06" },
-        { video: "assets/videos/pinknoise/short-07.mp4", poster: "assets/images/pinknoise/poster-07.jpg", w: 1280, h: 720, alt: "pinknoise, short 07" },
-        { video: "assets/videos/pinknoise/short-08.mp4", poster: "assets/images/pinknoise/poster-08.jpg", w: 1280, h: 720, alt: "pinknoise, short 08" },
-        { video: "assets/videos/pinknoise/short-09.mp4", poster: "assets/images/pinknoise/poster-09.jpg", w: 1280, h: 720, alt: "pinknoise, short 09" }
+        { video: "assets/videos/pinknoise/stein.mp4", poster: "assets/images/pinknoise/stein-poster.jpg", w: 1280, h: 720, alt: "pinknoise: lying on a rock by the sea" },
+        { video: "assets/videos/pinknoise/short-07.mp4", poster: "assets/images/pinknoise/poster-07.jpg", w: 1280, h: 720, alt: "pinknoise: a figure in pink walking over the rocks by the sea" },
+        { video: "assets/videos/pinknoise/short-05.mp4", poster: "assets/images/pinknoise/poster-05.jpg", w: 1280, h: 720, alt: "pinknoise: pink feet under water" },
+        { video: "assets/videos/pinknoise/short-01.mp4", poster: "assets/images/pinknoise/poster-01.jpg", w: 1280, h: 720, alt: "pinknoise: self-portrait dissolving in light" },
+        { video: "assets/videos/pinknoise/short-02.mp4", poster: "assets/images/pinknoise/poster-02.jpg", w: 1280, h: 720, alt: "pinknoise: a hand under green water" },
+        { video: "assets/videos/pinknoise/short-04.mp4", poster: "assets/images/pinknoise/poster-04.jpg", w: 1280, h: 720, alt: "pinknoise: self-portrait in red and pink" },
+        { video: "assets/videos/pinknoise/short-06.mp4", poster: "assets/images/pinknoise/poster-06.jpg", w: 1280, h: 720, alt: "pinknoise: blue water, abstract" },
+        { video: "assets/videos/pinknoise/short-09.mp4", poster: "assets/images/pinknoise/poster-09.jpg", w: 1280, h: 720, alt: "pinknoise: dark red, abstract" }
       ],
       film: { src: "assets/videos/pinknoise/film.mp4", poster: "assets/images/pinknoise/film-poster.jpg", w: 1920, h: 1080 },
       shorts: [
@@ -117,7 +114,8 @@ window.PORTFOLIO = {
         { src: "assets/images/pinknoise/still-02.jpg", w: 2400, h: 1358, alt: "pinknoise, video still: a bare foot on pink and turquoise sand" },
         { src: "assets/images/pinknoise/still-03.jpg", w: 1744, h: 982, alt: "pinknoise, video still: layered red and pink light over the sea" },
         { src: "assets/images/pinknoise/still-04.jpg", w: 2400, h: 1344, alt: "pinknoise, video still: a face in blue light" },
-        { video: "assets/videos/pinknoise/short-10.mp4", poster: "assets/images/pinknoise/poster-10.jpg", w: 1280, h: 720, alt: "pinknoise: a figure in pink on the rocks of the Breton coast" }
+        { video: "assets/videos/pinknoise/short-10.mp4", poster: "assets/images/pinknoise/poster-10.jpg", w: 1280, h: 720, alt: "pinknoise: a figure in pink on the rocks of the Breton coast" },
+        { video: "assets/videos/pinknoise/stein.mp4", poster: "assets/images/pinknoise/stein-poster.jpg", w: 1280, h: 720, alt: "pinknoise: lying on a rock by the sea" }
       ]
     },
 
@@ -125,6 +123,8 @@ window.PORTFOLIO = {
       id: "algae", title: "algae", year: "2026", medium: "Photography, Video, Installation", place: "Düsseldorf",
       // Text steht auf der Projektseite unter dem ganzen Film
       text: "algae emerged from a search for a design practice that partially relinquishes control and authorship. In this pursuit, water became the starting point. Underwater, perception shifts: time expands, movements lose their distinctness, and surface and depth begin to merge. Filamentous algae became co-creators of this work; they respond to light, currents, and touch, following a logic of their own. Their movements evoke a form of writing—devoid of language, intent, or a fixed beginning or end. The layered imagery opens up a visual space that invites experience rather than mere observation. Here, water is not merely a backdrop, but a shared body—a space where perception slows down and the boundaries between human, material, and environment become, for a moment, permeable.",
+      // Zweiter Text: steht rechts neben dem ersten (auf dem Handy darunter)
+      text2: "This work was created as part of the course “Collaborating with the Unknown: An Attempt at Parasitic and Symbiotic Design,” led by Holger Jacobs, and was exhibited at the Bilder Bunker in Düsseldorf from July 17 to July 19, 2026.",
       tags: [{ t: "PHOTO", c: "green" }, { t: "VIDEO", c: "pink" }, { t: "INSTALLATION", c: "yellow" }],
       // Reihe auf Startseite + Index
       preview: [

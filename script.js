@@ -20,6 +20,12 @@
   if (!DATA) { console.error("data.js was not loaded."); return; }
 
   var html = document.documentElement;
+  // Schrift-Probe: ?font=doto (ganze Seite in Doto) / ?font=default
+  try {
+    var fq = /[?&]font=(doto|default)/.exec(location.search);
+    if (fq) localStorage.setItem("pw-font", fq[1]);
+    if (localStorage.getItem("pw-font") === "doto") html.classList.add("font-doto");
+  } catch (e) {}
   // Pfad zurück zum Hauptordner: "" auf der Startseite, "../" in Unterordnern.
   var ROOT = html.dataset.root || "";
   var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -707,15 +713,16 @@
 
     if (p.film) {
       out += '<section class="film" aria-label="Film">' +
-        (p.warning ? '<p class="film__warning" role="note">' + esc(p.warning) + '</p>' : '') +
         '<div class="player player--film" data-player="film" style="--r:' + ratio(p.film) + '">' +
           '<video playsinline preload="metadata"' + (p.film.poster ? ' poster="' + ROOT + esc(p.film.poster) + '"' : "") +
           ' aria-label="' + esc(p.title) + ', film">' +
           (p.film.webm ? '<source src="' + ROOT + esc(p.film.webm) + '" type="video/webm">' : "") +
           '<source src="' + ROOT + esc(p.film.src) + '" type="video/mp4"></video>' +
+          (p.warning ? '<p class="film__warning" role="note"><span class="film__warning-label">Flicker warning</span>' + esc(p.warning) + '</p>' : '') +
         '</div></section>';
       // Mit Film steht der Text unter dem Film
-      if (p.text) out += '<section class="project__about" aria-label="About the work"><p class="project__text">' + esc(p.text) + '</p></section>';
+      if (p.text) out += '<section class="project__about' + (p.text2 ? ' project__about--two' : '') + '" aria-label="About the work"><p class="project__text">' + esc(p.text) + '</p>' +
+        (p.text2 ? '<p class="project__text project__text--second">' + esc(p.text2) + '</p>' : '') + '</section>';
     }
 
     if (p.shorts && p.shorts.length) {
@@ -806,6 +813,7 @@
     sound: ICON_SOUND,
     min: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>',
     max: '<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>',
+    restore: '<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="4.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M4.5 4.5v-2h5v5h-2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>',
     close: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>'
   };
 
@@ -876,6 +884,9 @@
       backdrop.classList.toggle("is-on", !!desk.querySelector(".is-max"));
       var b = w.querySelector('[data-win="max"]');
       b.setAttribute("aria-label", on ? "Restore size" : "Maximise"); b.title = on ? "Restore size" : "Maximise";
+      b.innerHTML = on ? WIN_ICONS.restore : WIN_ICONS.max;
+      var m = w.querySelector('[data-win="min"]');
+      m.setAttribute("aria-label", on ? "Restore size" : "Minimise"); m.title = on ? "Restore size" : "Minimise";
       if (on) { w.classList.remove("is-min"); front(w); }
     }
     function closeWin(w) {
@@ -903,7 +914,8 @@
       if (!b) return;
       var w = b.closest(".win"), a = b.dataset.win;
       if (a === "sound") setSound(w, !w.classList.contains("is-sound"));
-      if (a === "min") { setMax(w, false); w.classList.toggle("is-min"); place(); }
+      // Im Vollbild führt „–“ zurück zur normalen Größe, sonst klappt es das Fenster ein
+      if (a === "min") { if (w.classList.contains("is-max")) setMax(w, false); else w.classList.toggle("is-min"); place(); }
       if (a === "max") setMax(w, !w.classList.contains("is-max"));
       if (a === "close") closeWin(w);
     });
