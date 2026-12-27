@@ -84,7 +84,7 @@ window.PORTFOLIO = {
       // Reihe auf Startseite + Index: nur Videos, von klar zu abstrakt
       // (Landschaft → abwechselnd Unterwasser / Selbstporträt)
       preview: [
-        { video: "assets/videos/pinknoise/opening.mp4", poster: "assets/images/pinknoise/opening-poster.jpg", start: 10.6, w: 1280, h: 720, alt: "pinknoise: the first 37 seconds of the film, a figure in pink climbing the rocks" },
+        { video: "assets/videos/pinknoise/opening.mp4", poster: "assets/images/pinknoise/opening-still.jpg", w: 1280, h: 720, alt: "pinknoise: the first 37 seconds of the film, a figure in pink climbing the rocks" },
         { video: "assets/videos/pinknoise/short-10.mp4", poster: "assets/images/pinknoise/poster-10.jpg", w: 1280, h: 720, alt: "pinknoise: a figure in pink on the rocks of the Breton coast" },
         { video: "assets/videos/pinknoise/short-07.mp4", poster: "assets/images/pinknoise/poster-07.jpg", w: 1280, h: 720, alt: "pinknoise: a figure in pink walking over the rocks by the sea" },
         { video: "assets/videos/pinknoise/short-05.mp4", poster: "assets/images/pinknoise/poster-05.jpg", w: 1280, h: 720, alt: "pinknoise: pink feet under water" },
@@ -93,7 +93,7 @@ window.PORTFOLIO = {
         { video: "assets/videos/pinknoise/short-01.mp4", poster: "assets/images/pinknoise/poster-01.jpg", w: 1280, h: 720, alt: "pinknoise: self-portrait dissolving in light" },
         { video: "assets/videos/pinknoise/short-06.mp4", poster: "assets/images/pinknoise/poster-06.jpg", w: 1280, h: 720, alt: "pinknoise: blue water, abstract" }
       ],
-      film: { src: "assets/videos/pinknoise/film.mp4", poster: "assets/images/pinknoise/film-poster.jpg", w: 1920, h: 1080 },
+      film: { src: "assets/videos/pinknoise/film.mp4", poster: "assets/images/pinknoise/film-still.jpg", w: 1920, h: 1080 },
       shorts: [
         { src: "assets/videos/pinknoise/short-01.mp4", poster: "assets/images/pinknoise/poster-01.jpg", title: "short01" },
         { src: "assets/videos/pinknoise/short-02.mp4", poster: "assets/images/pinknoise/poster-02.jpg", title: "short02" },
