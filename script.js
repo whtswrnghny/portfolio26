@@ -32,6 +32,11 @@
   function projectUrl(p) { return ROOT + "projects/" + p.id + ".html"; }
 
   // Feine Pfeile (überall gleich): Richtung per Drehung
+  // Feiner, hoher Winkel ohne Kreis (Reihen und Vollbild)
+  function chevronSvg(dir) {
+    return '<svg class="chevron" viewBox="0 0 16 44" aria-hidden="true"' + (dir < 0 ? ' style="transform:scaleX(-1)"' : '') + '>' +
+      '<path d="M2 2l12 20-12 20" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
   function arrowSvg(deg) {
     return '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(' + (deg || 0) + 'deg)">' +
       '<path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -314,6 +319,7 @@
       }
     });
     if (big) big.addEventListener("click", play);
+    root._toggle = function () { if (video.paused) play(); else pause(); };   // für die Leertaste
     if (isFilm) video.addEventListener("click", function () { if (video.paused) play(); else pause(); });
 
     /* --- Timeline: Klick, Ziehen, Tastatur --- */
@@ -408,7 +414,7 @@
     if (!autoIO) autoIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         var v = en.target;
-        if (en.isIntersecting && !v.closest(".is-closed")) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        if (en.isIntersecting && !v.closest(".is-closed") && !v.dataset.held) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
         else v.pause();
       });
     }, { threshold: 0.1 });
@@ -583,8 +589,8 @@
   }
 
   function arrowsHtml() {
-    return '<button type="button" class="strip-arrow strip-arrow--prev" aria-label="Scroll left">' + arrowSvg(180) + '</button>' +
-      '<button type="button" class="strip-arrow strip-arrow--next" aria-label="Scroll right">' + arrowSvg(0) + '</button>';
+    return '<button type="button" class="strip-arrow strip-arrow--prev" aria-label="Scroll left">' + chevronSvg(-1) + '</button>' +
+      '<button type="button" class="strip-arrow strip-arrow--next" aria-label="Scroll right">' + chevronSvg(1) + '</button>';
   }
 
   // Ein Bild oder Video einer Reihe
@@ -701,6 +707,7 @@
 
     if (p.film) {
       out += '<section class="film" aria-label="Film">' +
+        (p.warning ? '<p class="film__warning" role="note">' + esc(p.warning) + '</p>' : '') +
         '<div class="player player--film" data-player="film" style="--r:' + ratio(p.film) + '">' +
           '<video playsinline preload="metadata"' + (p.film.poster ? ' poster="' + ROOT + esc(p.film.poster) + '"' : "") +
           ' aria-label="' + esc(p.title) + ', film">' +
@@ -751,6 +758,33 @@
     var win = main.querySelector("[data-windows]");
     if (win) initWindows(win);
     main.querySelectorAll(".stills__body").forEach(function (st, n) { initStrip(st); initLightbox(st, galleries[n]); });
+    initSpaceKey(main);
+  }
+
+  // Leertaste: Film starten/stoppen, wenn er im Bild ist – sonst alle Fenster-Videos
+  function initSpaceKey(main) {
+    function seen(el) {
+      var r = el.getBoundingClientRect(), h = window.innerHeight;
+      return Math.max(0, Math.min(r.bottom, h) - Math.max(r.top, 0)) / Math.min(r.height || 1, h);
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== " " || e.repeat || html.classList.contains("has-lightbox")) return;
+      var t = e.target;
+      if (t.closest && t.closest("input, textarea, select, [contenteditable]")) return;
+      var film = main.querySelector('[data-player="film"]');
+      var desk = main.querySelector("[data-windows]");
+      var target = film && seen(film) >= 0.4 ? "film" : desk && seen(desk) > 0.15 ? "windows" : "";
+      if (!target) return;
+      e.preventDefault();
+      if (document.activeElement && document.activeElement.tagName === "BUTTON") document.activeElement.blur();   // sonst löst der Knopf zusätzlich aus
+      if (target === "film") { film._toggle(); return; }
+      var vids = Array.prototype.filter.call(desk.querySelectorAll("video"), function (v) { return !v.closest(".is-closed"); });
+      var anyOn = vids.some(function (v) { return !v.paused; });
+      vids.forEach(function (v) {
+        if (anyOn) { v.dataset.held = "1"; v.pause(); }
+        else { delete v.dataset.held; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      });
+    });
   }
 
 
@@ -765,7 +799,8 @@
   // Ausgangsanordnung: x, y und Breite in % der Fläche (y ebenfalls in % der Breite)
   var WIN_LAYOUT = [
     [3, 3, 34], [41, 0, 21], [60, 7, 35], [23, 19, 27], [53, 25, 17],
-    [71, 34, 25], [6, 39, 30], [39, 44, 23], [64, 55, 20], [18, 60, 26]
+    [71, 34, 25], [6, 39, 30], [39, 44, 23], [64, 55, 20], [18, 60, 26],
+    [46, 66, 22], [74, 72, 21]
   ];
   var WIN_ICONS = {
     sound: ICON_SOUND,
@@ -778,7 +813,7 @@
     var t = esc(s.title || ("short" + ("0" + (k + 1)).slice(-2)));
     return '<div class="win" data-k="' + k + '"' + (s.w && s.h ? ' style="--r:' + (s.w / s.h).toFixed(4) + '" data-r="' + (s.w / s.h).toFixed(4) + '"' : '') + ' role="group" aria-label="' + t + '">' +
       '<div class="win__bar">' +
-        '<span class="win__title">' + t + '</span>' +
+        '<span class="win__title" aria-hidden="true"></span>' +
         '<span class="win__btns">' +
           '<button type="button" class="win__btn win__btn--sound" data-win="sound" aria-label="Sound on" title="Sound on">' + WIN_ICONS.sound + '</button>' +
           '<button type="button" class="win__btn" data-win="min" aria-label="Minimise" title="Minimise">' + WIN_ICONS.min + '</button>' +
@@ -848,8 +883,8 @@
       w.classList.add("is-closed");
       w.querySelector("video").pause();
       var tab = document.createElement("button");
-      tab.type = "button"; tab.className = "dock__tab"; tab.textContent = w.querySelector(".win__title").textContent;
-      tab.setAttribute("aria-label", "Reopen " + tab.textContent);
+      tab.type = "button"; tab.className = "dock__tab"; tab.textContent = ("0" + (+w.dataset.k + 1)).slice(-2);
+      tab.setAttribute("aria-label", "Reopen window " + tab.textContent);
       tab.addEventListener("click", function () { reopen(w, tab); });
       w._tab = tab;
       dock.appendChild(tab);
@@ -942,9 +977,9 @@
     box.hidden = true;
     box.innerHTML =
       '<button type="button" class="lightbox__close" aria-label="Close">' + WIN_ICONS.close + '</button>' +
-      '<button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Previous image">' + arrowSvg(180) + '</button>' +
+      '<button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Previous image">' + chevronSvg(-1) + '</button>' +
       '<figure class="lightbox__fig"><img alt=""><video muted loop playsinline hidden></video></figure>' +
-      '<button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Next image">' + arrowSvg(0) + '</button>' +
+      '<button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Next image">' + chevronSvg(1) + '</button>' +
       '<span class="lightbox__count" aria-live="polite"></span>';
     document.body.appendChild(box);
     var img = box.querySelector("img"), vid = box.querySelector(".lightbox__fig video"), count = box.querySelector(".lightbox__count");
@@ -986,6 +1021,10 @@
     document.addEventListener("keydown", function (e) {
       if (box.hidden) return;
       if (e.key === "Escape") close();
+      else if (e.key === " " && !vid.hidden) {
+        e.preventDefault(); box.tabIndex = -1; box.focus({ preventScroll: true });   // Knopf soll nicht mit auslösen
+        if (vid.paused) vid.play(); else vid.pause();
+      }
       else if (e.key === "ArrowRight") show(idx + 1);
       else if (e.key === "ArrowLeft") show(idx - 1);
       else if (e.key === "Tab") {               // Fokus im Dialog halten

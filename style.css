@@ -28,6 +28,11 @@
   font-weight: 400 700; font-stretch: 75% 100%; font-display: swap;
 }
 @font-face {
+  font-family: "Doto";
+  src: url("assets/fonts/Doto-Variable.ttf") format("truetype");
+  font-weight: 100 900; font-display: swap;
+}
+@font-face {
   font-family: "Pinyon Script";
   src: url("assets/fonts/PinyonScript-Regular.ttf") format("truetype");
   font-weight: 400; font-display: swap;
@@ -60,11 +65,15 @@
   --sans: "Instrument Sans", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
   --mono: var(--sans);   /* alter Name, bleibt als Alias – kleine Labels sind jetzt ebenfalls Grotesk */
   --script: "Pinyon Script", "Snell Roundhand", "Apple Chancery", "Zapfino", cursive;
+  /* Probeweise: Doto (Google Fonts, SIL OFL) für den Namen oben links.
+     Zurück zur Schreibschrift: in der nächsten Zeile var(--script) statt "Doto" eintragen. */
+  --brand-font: "Doto", var(--sans);
 
   /* Abstände */
   --gutter: clamp(16px, 3vw, 44px);
   --gap: clamp(12px, 2vw, 32px);
-  --header-h: 56px;
+  --strip-gap: clamp(10px, 1vw, 18px);   /* Abstand zwischen Bildern/Videos in den Reihen */
+  --header-h: 66px;
 
   /* Organische Formen (border-radius) – in Übersicht & Bühnen verwendet */
   /* Formen: bewusst rechteckig (0). Organische Varianten zum Reaktivieren:
@@ -171,7 +180,7 @@ p { margin: 0 0 1em; }
   padding: 10px var(--gutter);
   display: flex; flex-wrap: wrap; align-items: center;
   gap: 8px 30px;
-  font: 13px/1 var(--sans);
+  font: 18px/1 var(--sans);
   letter-spacing: .02em;
   color: var(--ink);
   background-color: var(--bg);
@@ -197,8 +206,10 @@ p { margin: 0 0 1em; }
 
 
 .brand { text-decoration: none; line-height: 1; margin-top: -2px; }
+/* Doto statt Schreibschrift (siehe --brand-font) */
+.brand { font-family: var(--brand-font) !important; font-weight: 700 !important; font-size: 1.2em; letter-spacing: .01em !important; }
 
-.nav ul { display: flex; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.nav ul { display: flex; gap: 28px; margin: 0; padding: 0; list-style: none; }
 .nav a { text-decoration: none; padding: 6px 12px; margin: 0 -12px; display: inline-block; border: 1px solid transparent; border-radius: 999px; transition: opacity .2s; }
 .nav a:hover { opacity: .6; }
 .nav a[aria-current="page"] { border-color: currentColor; }   /* aktive Seite: feine Kapsel statt Unterstreichung */
@@ -403,7 +414,7 @@ html { scroll-snap-type: y proximity; }
 /* ---- Seitlich scrollbare Reihen (Startseite, Index, Stills) ------------- */
 [data-strip] {
   position: relative; flex: 1; min-width: 0;
-  display: flex; gap: 6px;
+  display: flex; gap: var(--strip-gap);
   overflow-x: auto; overflow-y: hidden;
   scrollbar-width: none; -ms-overflow-style: none;
   cursor: grab; outline-offset: -2px;
@@ -414,16 +425,22 @@ html { scroll-snap-type: y proximity; }
 [data-strip] > * { flex: 0 0 auto; height: 100%; aspect-ratio: var(--r, 1); display: block; }
 
 /* Feine Pfeile an den Rändern; auf Touch unnötig */
-.strip-arrow, .scroll-cue {
+.scroll-cue {
   width: 48px; height: 48px; border-radius: 50%; border: 0; padding: 0;
   display: grid; place-items: center; cursor: pointer;
   background: var(--bg); color: var(--ink); text-decoration: none;
 }
-.strip-arrow .arrow, .scroll-cue .arrow { width: 22px; height: 22px; }
+.scroll-cue .arrow { width: 22px; height: 22px; }
+/* Reihen: feiner Winkel ohne Kreis, in der gewählten Hintergrundfarbe */
 .strip-arrow {
   position: absolute; top: 50%; z-index: 2; transform: translateY(-50%);
+  width: 44px; height: 88px; padding: 0; border: 0; background: none; cursor: pointer;
+  display: grid; place-items: center; color: var(--bg);
+  filter: drop-shadow(0 0 1.5px color-mix(in srgb, var(--ink) 45%, transparent));
   opacity: 0; transition: opacity .25s;
 }
+.strip-arrow .chevron { width: 18px; height: 50px; overflow: visible; }
+.strip-arrow .chevron path { stroke-width: 1.4; }
 .strip-arrow--prev { left: var(--gutter); }
 .strip-arrow--next { right: var(--gutter); }
 :hover > .strip-arrow, .strip-arrow:focus-visible { opacity: 1; }
@@ -477,7 +494,8 @@ html { scroll-snap-type: y proximity; }
 .index__who .title { font-weight: 500; }
 .index__who:hover { opacity: .6; }
 .index__body { position: relative; display: flex; min-width: 0; height: clamp(90px, 12vw, 170px); }
-.index__body .strip-arrow { width: 36px; height: 36px; }
+.index__body .strip-arrow { width: 32px; height: 60px; }
+.index__body .strip-arrow .chevron { width: 12px; height: 34px; }
 .index__body .strip-arrow--prev { left: 8px; } .index__body .strip-arrow--next { right: 8px; }
 .index__tags { justify-self: end; }
 
@@ -509,6 +527,7 @@ html { scroll-snap-type: y proximity; }
 
 /* ---- Film ---------------------------------------------------------------- */
 .film { padding: 0 var(--gutter); }
+.film__warning { margin: 0 auto 14px; font: 13px/1.45 var(--sans); color: var(--ink-soft); max-width: 70ch; text-align: center; }
 .player--film {
   aspect-ratio: var(--r, 16/9); margin: 0 auto;
   width: min(100%, calc((100vh - var(--header-h) - 60px) * var(--r, 1.7778)));
@@ -545,7 +564,7 @@ html { scroll-snap-type: y proximity; }
   cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none;
 }
 .win.is-moving .win__bar { cursor: grabbing; }
-.win__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.win__title { flex: 1; }
 .win__btns { display: flex; gap: 2px; flex: none; }
 .win__btn {
   width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%;
@@ -560,7 +579,8 @@ html { scroll-snap-type: y proximity; }
 .win.is-sound .win__btn--sound { opacity: 1; }
 .win.is-sound .win__btn--sound .i-a { display: none; }
 .win.is-sound .win__btn--sound .i-b { display: block; }
-.win__body { background: #000; }
+.win__body { background: var(--bg); }
+.win__body video { background: var(--bg); }
 .win__body video { display: block; width: 100%; height: auto; aspect-ratio: var(--r, 16 / 9); object-fit: cover; }
 .win.is-min .win__body, .win.is-min .win__resize { display: none; }
 .win.is-min .win__bar { border-bottom: 0; }
@@ -622,7 +642,9 @@ html { scroll-snap-type: y proximity; }
   justify-self: center; transition: background-color .2s;
 }
 .lightbox__nav:hover, .lightbox__close:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); }
-.lightbox__nav .arrow { width: 24px; height: 24px; }
+.lightbox__nav .chevron { width: 16px; height: 44px; }
+.lightbox__nav { height: 88px; border-radius: 0; }
+.lightbox__nav:hover { background: transparent; opacity: .6; }
 .lightbox__close { position: absolute; top: 12px; right: 12px; }
 .lightbox__close svg { width: 18px; height: 18px; }
 .lightbox__count { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); font: 13px var(--sans); }
@@ -694,8 +716,8 @@ html { scroll-snap-type: y proximity; }
 }
 
 @media (max-width: 760px) {
-  :root { --header-h: 84px; }
-  .site-header { align-content: center; gap: 12px 24px; }
+  :root { --header-h: 92px; }
+  .site-header { align-content: center; gap: 12px 24px; font-size: 16px; }
   .brand { order: 1; }
   .colors { order: 2; }
   .nav { order: 3; flex-basis: 100%; }

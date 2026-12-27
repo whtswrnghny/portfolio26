@@ -76,6 +76,8 @@ window.PORTFOLIO = {
   projects: [
     {
       id: "pinknoise", title: "pinknoise", year: "2025", medium: "Video, Performance", place: "Brittany",
+      // Hinweis über dem Film (Flackern)
+      warning: "Warning: this video contains flickering light and flashing images that may affect viewers with photosensitive epilepsy.",
       text: "",   // ◄ HIER KURZBESCHREIBUNG (Englisch)
       tags: [{ t: "VIDEO", c: "pink" }, { t: "PERFORMANCE", c: "mint" }],
       // Reihe auf Startseite + Index: Shorts und Stills im Wechsel (short-10 ersetzt still-05)
@@ -106,7 +108,8 @@ window.PORTFOLIO = {
         { src: "assets/videos/pinknoise/short-07.mp4", poster: "assets/images/pinknoise/poster-07.jpg", title: "short07" },
         { src: "assets/videos/pinknoise/short-08.mp4", poster: "assets/images/pinknoise/poster-08.jpg", title: "short08" },
         { src: "assets/videos/pinknoise/short-09.mp4", poster: "assets/images/pinknoise/poster-09.jpg", title: "short09" },
-        { src: "assets/videos/pinknoise/short-10.mp4", poster: "assets/images/pinknoise/poster-10.jpg", title: "short10" }
+        { src: "assets/videos/pinknoise/short-10.mp4", poster: "assets/images/pinknoise/poster-10.jpg", title: "short10" },
+        { src: "assets/videos/pinknoise/stein.mp4", poster: "assets/images/pinknoise/stein-poster.jpg", title: "stein" }
       ],
       // Galerie auf der Projektseite (Bilder und Videos möglich; short-10 ersetzt still-05)
       stills: [
@@ -125,14 +128,12 @@ window.PORTFOLIO = {
       tags: [{ t: "PHOTO", c: "green" }, { t: "VIDEO", c: "pink" }, { t: "INSTALLATION", c: "yellow" }],
       // Reihe auf Startseite + Index
       preview: [
-        { video: "assets/videos/algae/short-01.mp4", poster: "assets/images/algae/poster-01.jpg", w: 1280, h: 720, alt: "algae, excerpt from the video work" },
+        { video: "assets/videos/algae/installation-view.mp4", poster: "assets/images/algae/installation-view-poster.jpg", w: 1280, h: 960, alt: "algae, installation view" },
+        { video: "assets/videos/algae/space-02.mp4", poster: "assets/images/algae/space-02-poster.jpg", w: 1280, h: 720, alt: "algae, projection detail" },
+        { video: "assets/videos/algae/space-03.mp4", poster: "assets/images/algae/space-03-poster.jpg", w: 1280, h: 960, alt: "algae, three prints on the wall" },
         { src: "assets/images/algae/expanded-01.jpg", w: 1428, h: 2000, alt: "algae, expanded 1: black-and-white algae print" },
         { src: "assets/images/algae/expanded-02.jpg", w: 1429, h: 2000, alt: "algae, expanded 2: black-and-white algae print" },
-        { src: "assets/images/algae/expanded-03.jpg", w: 1429, h: 2000, alt: "algae, expanded 3: black-and-white algae print" },
-        { src: "assets/images/algae/exhibition-01.jpg", w: 2000, h: 1500, alt: "algae, exhibition: hands holding the printed publication" },
-        { src: "assets/images/algae/exhibition-02.jpg", w: 2000, h: 1500, alt: "algae, exhibition: projection and framed print" },
-        { video: "assets/videos/algae/installation-view.mp4", poster: "assets/images/algae/installation-view-poster.jpg", w: 1280, h: 960, alt: "algae, installation view" },
-        { video: "assets/videos/algae/space-02.mp4", poster: "assets/images/algae/space-02-poster.jpg", w: 1280, h: 720, alt: "algae, projection detail" }
+        { src: "assets/images/algae/expanded-03.jpg", w: 1429, h: 2000, alt: "algae, expanded 3: black-and-white algae print" }
       ],
       // Ganzer Film (15:37 Min.): WebM für moderne Browser, MP4 als Ersatz für ältere Apple-Geräte
       film: { webm: "assets/videos/algae/film.webm", src: "assets/videos/algae/film.mp4", poster: "assets/images/algae/film-poster.jpg", w: 1280, h: 720 },
@@ -144,7 +145,8 @@ window.PORTFOLIO = {
         { src: "assets/videos/algae/space-03.mp4", poster: "assets/images/algae/space-03-poster.jpg", title: "IMG_4279", w: 1280, h: 960 },
         { src: "assets/videos/algae/space-04.mp4", poster: "assets/images/algae/space-04-poster.jpg", title: "IMG_4296", w: 1280, h: 720 },
         { src: "assets/videos/algae/space-05.mp4", poster: "assets/images/algae/space-05-poster.jpg", title: "IMG_4307", w: 1280, h: 720 },
-        { src: "assets/videos/algae/space-06.mp4", poster: "assets/images/algae/space-06-poster.jpg", title: "IMG_4548", w: 720, h: 1280 }
+        { src: "assets/videos/algae/space-06.mp4", poster: "assets/images/algae/space-06-poster.jpg", title: "IMG_4548", w: 720, h: 1280 },
+        { src: "assets/videos/algae/space-07.mp4", poster: "assets/images/algae/space-07-poster.jpg", title: "IMG_4542", w: 1280, h: 720 }
       ],
       // Galerie 1: Fotos der Ausstellung
       stills: [
