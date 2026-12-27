@@ -22,9 +22,11 @@
   var html = document.documentElement;
   // Schrift-Probe: ?font=doto (ganze Seite in Doto) / ?font=default
   try {
+    // Standard steht in data.js (site.font); ?font=default bzw. ?font=doto überschreibt es im eigenen Browser
     var fq = /[?&]font=(doto|default)/.exec(location.search);
     if (fq) localStorage.setItem("pw-font", fq[1]);
-    if (localStorage.getItem("pw-font") === "doto") html.classList.add("font-doto");
+    var font = localStorage.getItem("pw-font") || (window.PORTFOLIO && window.PORTFOLIO.site.font) || "default";
+    if (font === "doto") html.classList.add("font-doto");
   } catch (e) {}
   // Pfad zurück zum Hauptordner: "" auf der Startseite, "../" in Unterordnern.
   var ROOT = html.dataset.root || "";
@@ -427,6 +429,8 @@
     vids.forEach(function (v) {
       if (v.dataset.observed) return;
       v.dataset.observed = "1"; v.muted = true;
+      // erster Start an einer bestimmten Stelle (z. B. passend zum Standbild)
+      if (v.dataset.start) v.addEventListener("loadedmetadata", function () { v.currentTime = +v.dataset.start; }, { once: true });
       autoIO.observe(v);
     });
   }
@@ -602,7 +606,7 @@
   // Ein Bild oder Video einer Reihe
   function mediaHtml(m) {
     if (m.video) {
-      return '<video muted loop playsinline preload="none" data-autopause' + (m.poster ? ' poster="' + ROOT + esc(m.poster) + '"' : "") +
+      return '<video muted loop playsinline preload="none" data-autopause' + (m.start ? ' data-start="' + (+m.start) + '"' : '') + (m.poster ? ' poster="' + ROOT + esc(m.poster) + '"' : "") +
         ' aria-label="' + esc(m.alt) + '"><source src="' + ROOT + esc(m.video) + '" type="video/mp4"></video>';
     }
     return '<img src="' + ROOT + esc(m.src) + '" alt="' + esc(m.alt) + '" width="' + m.w + '" height="' + m.h + '" loading="lazy" decoding="async" draggable="false">';

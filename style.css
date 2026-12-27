@@ -49,8 +49,12 @@
 
 /* Probe: Doto auf der ganzen Seite. Einschalten mit ?font=doto an der Adresse,
    ausschalten mit ?font=default (wird im Browser gemerkt). */
-html.font-doto { --sans: "Doto", "Instrument Sans", system-ui, sans-serif; }
-html.font-doto body { font-weight: 600; }
+html.font-doto { --brand-font: "Doto", var(--sans); --sans: "Doto", "Instrument Sans", system-ui, sans-serif; }
+html.font-doto body { font-weight: 700; }
+html.font-doto .site-header { font-weight: 800; }
+html.font-doto .script, html.font-doto .page__title--script, html.font-doto .page__title { font-family: "Doto", var(--sans) !important; font-weight: 800 !important; }
+html.font-doto .script { font-size: 1em; }
+html.font-doto .page__title, html.font-doto .page__title--script { font-size: clamp(24px, 2.4vw, 36px); }
 html.font-doto .project__text, html.font-doto .page p { font-weight: 700; letter-spacing: .01em; }
 
 /* ==========================================================================
@@ -530,9 +534,10 @@ html { scroll-snap-type: y proximity; }
 .project__about { padding: clamp(28px, 4vw, 56px) var(--gutter) 0; }
 .project__about .project__text { margin: 0; }
 /* Zweiter Text: beginnt oben bündig, dort wo der erste Text endet */
+/* Zweiter Text: rechts daneben, beginnt auf der Höhe, wo der erste Text endet */
 .project__about--two { display: grid; grid-template-columns: minmax(0, 62ch) minmax(0, 46ch); column-gap: clamp(24px, 3vw, 48px); align-items: start; }
-.project__text--second { color: var(--ink-soft); }
-@media (max-width: 960px) { .project__about--two { grid-template-columns: minmax(0, 62ch); row-gap: 1.2em; } }
+.project__text--second { grid-column: 2; grid-row: 2; margin-top: 1.6em !important; }
+@media (max-width: 960px) { .project__about--two { grid-template-columns: minmax(0, 62ch); } .project__text--second { grid-column: 1; } }
 .stills--more { padding-top: 0; }
 
 /* ---- Film ---------------------------------------------------------------- */
