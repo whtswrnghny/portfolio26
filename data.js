@@ -55,7 +55,7 @@ window.PORTFOLIO = {
   /* Erscheinen in der kleinen Farbpalette im Header. Textfarbe (schwarz/weiß)
      wird automatisch nach Kontrast gewählt. Zusätzlich gibt es dort einen
      freien Farbwähler für jede beliebige Farbe. */
-  defaultColor: "white",
+  defaultColor: "black",
   colors: [
     { id: "white", name: "White",      hex: "#ffffff" },
     { id: "black", name: "Black",      hex: "#000000" },
@@ -79,7 +79,8 @@ window.PORTFOLIO = {
       id: "pinknoise", title: "pinknoise", year: "2025", medium: "Video, Performance", place: "Brittany",
       // Hinweis über dem Film (Flackern)
       warning: "This film contains flickering light and flashing images that may affect viewers with photosensitive epilepsy.",
-      text: "",   // ◄ HIER KURZBESCHREIBUNG (Englisch)
+      // Leerzeile im Text (\n\n) = neuer Absatz
+      text: "The video work pinknoise was created in November 2025 as part of the field trip “Nature, Culture, and Algorithm – Brittany as a Laboratory.” It explores how a pink “foreign” body integrates into the rugged coastal landscape of Brittany. How does it move? To what extent does it intervene in nature? Does it adapt—or does it become a disruptive element? Along the Pink Granite Coast, amid rocks, wind, and the sound of the sea, the body becomes a surface, a medium, and a component of an experimental performance. The body appears to explore its surroundings in a playful manner, with the color pink serving as an artificial imposition: an over-coded hue that stands in stark contrast to its environment. Here, culture meets nature. The pink body is culturally charged and shaped.\n\nCaught between adaptation and intervention, the figure ultimately remains ambiguous. The work oscillates between observation, staging, and disruption. Devoid of speech or music, the piece unfolds within the acoustic space of natural ambient sound—drawing inspiration from the principle of “pink noise.”",
       tags: [{ t: "VIDEO", c: "pink" }, { t: "PERFORMANCE", c: "mint" }],
       // Reihe auf Startseite + Index: nur Videos, von klar zu abstrakt
       // (Landschaft → abwechselnd Unterwasser / Selbstporträt)
@@ -107,14 +108,12 @@ window.PORTFOLIO = {
         { src: "assets/videos/pinknoise/short-10.mp4", poster: "assets/images/pinknoise/poster-10.jpg", title: "short10" },
         { src: "assets/videos/pinknoise/stein.mp4", poster: "assets/images/pinknoise/stein-poster.jpg", title: "stein" }
       ],
-      // Galerie auf der Projektseite (Bilder und Videos möglich; short-10 ersetzt still-05)
+      // Galerie auf der Projektseite: nur Bilder
       stills: [
         { src: "assets/images/pinknoise/still-01.jpg", w: 1230, h: 688, alt: "pinknoise, video still: a face dissolving in red and pink" },
         { src: "assets/images/pinknoise/still-02.jpg", w: 2400, h: 1358, alt: "pinknoise, video still: a bare foot on pink and turquoise sand" },
         { src: "assets/images/pinknoise/still-03.jpg", w: 1744, h: 982, alt: "pinknoise, video still: layered red and pink light over the sea" },
-        { src: "assets/images/pinknoise/still-04.jpg", w: 2400, h: 1344, alt: "pinknoise, video still: a face in blue light" },
-        { video: "assets/videos/pinknoise/short-10.mp4", poster: "assets/images/pinknoise/poster-10.jpg", w: 1280, h: 720, alt: "pinknoise: a figure in pink on the rocks of the Breton coast" },
-        { video: "assets/videos/pinknoise/stein.mp4", poster: "assets/images/pinknoise/stein-poster.jpg", w: 1280, h: 720, alt: "pinknoise: lying on a rock by the sea" }
+        { src: "assets/images/pinknoise/still-04.jpg", w: 2400, h: 1344, alt: "pinknoise, video still: a face in blue light" }
       ]
     },
 
@@ -165,6 +164,92 @@ window.PORTFOLIO = {
         { src: "assets/images/algae/screen-06.jpg", w: 2000, h: 1507, alt: "algae, black-and-white screenshot 6" },
         { src: "assets/images/algae/screen-07.jpg", w: 2000, h: 1502, alt: "algae, black-and-white screenshot 7" },
         { src: "assets/images/algae/screen-08.jpg", w: 2000, h: 1504, alt: "algae, black-and-white screenshot 8" }
+      ]
+    },
+
+    {
+      id: "relicta", title: "relicta", year: "2026", medium: "Jewelry, Object, Photography", place: "Düsseldorf",
+      text: "relicta explores the relationship between the body, nature, and jewelry. The starting point consists of objects found in the sea, whose organic forms and surfaces are combined with cast metal. This results in experimental pieces of jewelry that consciously break away from traditional ring designs and can be worn on either fingers or toes. Through the interplay of raw materiality and sculptural form, natural fragments are placed into a new context. The works challenge conventional ways of wearing jewelry and invite us to perceive the body as a site for unconventional forms and new perspectives.",
+      tags: [{ t: "JEWELRY", c: "orange" }, { t: "PHOTO", c: "green" }, { t: "VIDEO", c: "pink" }],
+      // Reihe auf Startseite + Index
+      preview: [
+        { video: "assets/videos/relicta/video-06.mp4", poster: "assets/images/relicta/video-06-poster.jpg", w: 1280, h: 720, alt: "relicta: underwater, the jewelry in motion" },
+        { src: "assets/images/relicta/spread-15.jpg", w: 2000, h: 1414, alt: "relicta, magazine: a face framed by hands wearing the ring" },
+        { src: "assets/images/relicta/photo-04.jpg", w: 1000, h: 1414, alt: "relicta: hand and necklace close to the face" },
+        { video: "assets/videos/relicta/video-08.mp4", poster: "assets/images/relicta/video-08-poster.jpg", w: 720, h: 1280, alt: "relicta: a face under water" },
+        { src: "assets/images/relicta/spread-22.jpg", w: 2000, h: 1414, alt: "relicta, magazine: a foot with a toe ring under water" },
+        { src: "assets/images/relicta/spread-26.jpg", w: 2000, h: 1414, alt: "relicta, magazine: a face among rising bubbles" },
+        { video: "assets/videos/relicta/video-hand.mp4", poster: "assets/images/relicta/video-hand-poster.jpg", w: 1280, h: 720, alt: "relicta: a hand with the ring on the ground" },
+        { src: "assets/images/relicta/spread-36.jpg", w: 2000, h: 1414, alt: "relicta, magazine: crossed hands with the cast ring" },
+        { src: "assets/images/relicta/photo-12.jpg", w: 1000, h: 1414, alt: "relicta: a face under water" },
+        { src: "assets/images/relicta/spread-44.jpg", w: 2000, h: 1414, alt: "relicta, magazine: hands and necklace on the chest" }
+      ],
+      // Magazin zum Umblättern (Doppelseiten, gleiche Größe)
+      magazine: [
+        { src: "assets/images/relicta/spread-01.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 1" },
+        { src: "assets/images/relicta/spread-02.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 2" },
+        { src: "assets/images/relicta/spread-03.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 3" },
+        { src: "assets/images/relicta/spread-04.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 4" },
+        { src: "assets/images/relicta/spread-05.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 5" },
+        { src: "assets/images/relicta/spread-06.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 6" },
+        { src: "assets/images/relicta/spread-07.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 7" },
+        { src: "assets/images/relicta/spread-08.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 8" },
+        { src: "assets/images/relicta/spread-09.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 9" },
+        { src: "assets/images/relicta/spread-10.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 10" },
+        { src: "assets/images/relicta/spread-11.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 11" },
+        { src: "assets/images/relicta/spread-12.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 12" },
+        { src: "assets/images/relicta/spread-13.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 13" },
+        { src: "assets/images/relicta/spread-14.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 14" },
+        { src: "assets/images/relicta/spread-15.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 15" },
+        { src: "assets/images/relicta/spread-16.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 16" },
+        { src: "assets/images/relicta/spread-17.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 17" },
+        { src: "assets/images/relicta/spread-18.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 18" },
+        { src: "assets/images/relicta/spread-19.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 19" },
+        { src: "assets/images/relicta/spread-20.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 20" },
+        { src: "assets/images/relicta/spread-21.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 21" },
+        { src: "assets/images/relicta/spread-22.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 22" },
+        { src: "assets/images/relicta/spread-23.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 23" },
+        { src: "assets/images/relicta/spread-24.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 24" },
+        { src: "assets/images/relicta/spread-25.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 25" },
+        { src: "assets/images/relicta/spread-26.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 26" },
+        { src: "assets/images/relicta/spread-27.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 27" },
+        { src: "assets/images/relicta/spread-28.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 28" },
+        { src: "assets/images/relicta/spread-29.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 29" },
+        { src: "assets/images/relicta/spread-30.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 30" },
+        { src: "assets/images/relicta/spread-31.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 31" },
+        { src: "assets/images/relicta/spread-32.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 32" },
+        { src: "assets/images/relicta/spread-33.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 33" },
+        { src: "assets/images/relicta/spread-34.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 34" },
+        { src: "assets/images/relicta/spread-35.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 35" },
+        { src: "assets/images/relicta/spread-36.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 36" },
+        { src: "assets/images/relicta/spread-37.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 37" },
+        { src: "assets/images/relicta/spread-38.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 38" },
+        { src: "assets/images/relicta/spread-39.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 39" },
+        { src: "assets/images/relicta/spread-40.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 40" },
+        { src: "assets/images/relicta/spread-41.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 41" },
+        { src: "assets/images/relicta/spread-42.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 42" },
+        { src: "assets/images/relicta/spread-43.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 43" },
+        { src: "assets/images/relicta/spread-44.jpg", w: 2000, h: 1414, alt: "relicta, magazine spread 44" }
+      ],
+      // Fenster (Shorts)
+      shorts: [
+        { src: "assets/videos/relicta/video-06.mp4", poster: "assets/images/relicta/video-06-poster.jpg", title: "video-06", w: 1280, h: 720 },
+        { src: "assets/videos/relicta/video-08.mp4", poster: "assets/images/relicta/video-08-poster.jpg", title: "video-08", w: 720, h: 1280 },
+        { src: "assets/videos/relicta/video-04.mp4", poster: "assets/images/relicta/video-04-poster.jpg", title: "video-04", w: 1280, h: 720 },
+        { src: "assets/videos/relicta/video-feet.mp4", poster: "assets/images/relicta/video-feet-poster.jpg", title: "video-feet", w: 720, h: 1280 },
+        { src: "assets/videos/relicta/video-03.mp4", poster: "assets/images/relicta/video-03-poster.jpg", title: "video-03", w: 1280, h: 720 },
+        { src: "assets/videos/relicta/video-03b.mp4", poster: "assets/images/relicta/video-03b-poster.jpg", title: "video-03b", w: 720, h: 1280 },
+        { src: "assets/videos/relicta/video-hand.mp4", poster: "assets/images/relicta/video-hand-poster.jpg", title: "video-hand", w: 1280, h: 720 },
+        { src: "assets/videos/relicta/video-still.mp4", poster: "assets/images/relicta/video-still-poster.jpg", title: "video-still", w: 960, h: 1280 }
+      ],
+      // Galerie unten: Fotos der Ausstellung
+      stills: [
+        { src: "assets/images/relicta/exhibition-01.jpg", w: 2000, h: 1500, alt: "relicta, exhibition: the jewelry in a vitrine" },
+        { src: "assets/images/relicta/exhibition-02.jpg", w: 1500, h: 2000, alt: "relicta, exhibition: a necklace hanging in the room" },
+        { src: "assets/images/relicta/exhibition-03.jpg", w: 2000, h: 1500, alt: "relicta, exhibition: view of the vitrine" },
+        { src: "assets/images/relicta/exhibition-04.jpg", w: 2000, h: 1500, alt: "relicta, exhibition: rings and objects from the sea" },
+        { src: "assets/images/relicta/exhibition-05.jpg", w: 2000, h: 1500, alt: "relicta, exhibition: detail of the pieces" },
+        { src: "assets/images/relicta/exhibition-06.jpg", w: 2000, h: 1500, alt: "relicta, exhibition: view of the exhibition" }
       ]
     },
 

@@ -70,14 +70,14 @@
       }
     } catch (e) {}
     try {
-      var v = localStorage.getItem(STORE_KEY);
+      var v = sessionStorage.getItem(STORE_KEY);   // nur für diesen Besuch – neuer Besuch startet mit der Grundfarbe
       if (v && HEX_RE.test(v)) return v.toLowerCase();
     } catch (e) {}
     return null;
   }
 
   function store(hex) {
-    try { localStorage.setItem(STORE_KEY, hex); } catch (e) {}
+    try { sessionStorage.setItem(STORE_KEY, hex); } catch (e) {}
     try { if (!window.name || window.name.indexOf(NAME_PREFIX) === 0) window.name = NAME_PREFIX + hex; } catch (e) {}
   }
 
@@ -110,6 +110,7 @@
     html.style.setProperty("--bg", hex);
     html.style.setProperty("--ink", ink);
     html.style.colorScheme = ink === "#ffffff" ? "dark" : "light";
+    html.classList.toggle("is-dark", ink === "#ffffff");
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", hex);
     current = hex;
@@ -637,10 +638,11 @@
   /* ========================================================================
      6  STARTSEITE & INDEX (aus data.js)
      ======================================================================== */
+  // Kategorien als schlichter Text (ohne farbige Kapseln)
   function tagsHtml(p) {
-    return '<span class="tags">' + (p.tags || []).map(function (t) {
-      return '<span class="tag tag--' + esc(t.c) + '">' + esc(t.t) + '</span>';
-    }).join("") + '</span>';
+    return '<span class="cats">' + (p.tags || []).map(function (t) {
+      return '<span class="cat">' + esc(t.t) + '</span>';
+    }).join('<span class="cat__sep" aria-hidden="true"> · </span>') + '</span>';
   }
 
   function yearHtml(p) { return p.year ? ' <span class="work__year">(' + esc(p.year) + ')</span>' : ""; }
@@ -676,7 +678,7 @@
     list.innerHTML = DATA.projects.map(function (p) {
       var href = projectUrl(p);
       return '<li class="index__row">' +
-        '<a class="index__who" href="' + href + '"><span class="title">' + esc(p.title) + '</span>' + yearHtml(p) + '</a>' +
+        '<div class="index__who"><a href="' + href + '"><span class="title">' + esc(p.title) + '</span>' + yearHtml(p) + '</a>' + tagsHtml(p) + '</div>' +
         '<div class="index__body" data-cursor-label="View project">' +
           '<div class="index__thumbs" data-strip tabindex="0" role="group" aria-label="' + esc(p.title) + ': images, scroll sideways">' +
             (p.preview || []).map(function (m) {
@@ -684,7 +686,6 @@
             }).join("") +
           '</div>' + arrowsHtml() +
         '</div>' +
-        '<span class="index__tags">' + tagsHtml(p) + '</span>' +
       '</li>';
     }).join("");
     list.querySelectorAll(".index__body").forEach(initStrip);
@@ -700,6 +701,11 @@
     return -1;
   }
 
+  // Text mit Leerzeile (\n\n) = mehrere Absätze
+  function textHtml(t, cls) {
+    return String(t).split(/\n\s*\n/).map(function (para) { return '<p class="' + cls + '">' + esc(para.trim()) + '</p>'; }).join("");
+  }
+
   function initProjectPage() {
     var main = document.querySelector("[data-project-page]");
     if (!main) return;
@@ -712,7 +718,7 @@
     out += '<section class="project__head" aria-labelledby="project-title">' +
       '<h1 class="project__title" id="project-title">' + esc(p.title) + '</h1>' +
       '<ul class="project__meta">' + [p.year, p.medium, p.place].filter(Boolean).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' +
-      (p.text && !p.film ? '<p class="project__text">' + esc(p.text) + '</p>' : "") +
+      (p.text && !p.film ? '<div class="project__textbox">' + textHtml(p.text, "project__text") + '</div>' : "") +
     '</section>';
 
     if (p.film) {
@@ -725,9 +731,11 @@
           (p.warning ? '<p class="film__warning" role="note"><span class="film__warning-label">Flicker warning</span>' + esc(p.warning) + '</p>' : '') +
         '</div></section>';
       // Mit Film steht der Text unter dem Film
-      if (p.text) out += '<section class="project__about' + (p.text2 ? ' project__about--two' : '') + '" aria-label="About the work"><p class="project__text">' + esc(p.text) + '</p>' +
+      if (p.text) out += '<section class="project__about' + (p.text2 ? ' project__about--two' : '') + '" aria-label="About the work"><div class="project__textbox">' + textHtml(p.text, "project__text") + '</div>' +
         (p.text2 ? '<p class="project__text project__text--second">' + esc(p.text2) + '</p>' : '') + '</section>';
     }
+
+    if (p.magazine && p.magazine.length) out += magazineHtml(p);
 
     if (p.shorts && p.shorts.length) {
       out += '<section class="windows" aria-label="Shorts" data-windows>' +
@@ -769,7 +777,74 @@
     var win = main.querySelector("[data-windows]");
     if (win) initWindows(win);
     main.querySelectorAll(".stills__body").forEach(function (st, n) { initStrip(st); initLightbox(st, galleries[n]); });
+    var mag = main.querySelector("[data-magazine]");
+    if (mag) initMagazine(mag, p.magazine);
     initSpaceKey(main);
+  }
+
+  /* ---- Magazin: Doppelseiten zum Umblättern -------------------------------
+     Klick rechts/links, Pfeiltasten (wenn im Bild) oder Wischen blättert.
+     Die rechte Hälfte klappt über die Mitte um – wie bei einem Heft.       */
+  function magazineHtml(p) {
+    var m = p.magazine;
+    return '<section class="mag" aria-label="' + esc(p.title) + ': magazine" data-magazine tabindex="0">' +
+      '<div class="mag__book" style="--r:' + ratio(m[0]) + '">' +
+        '<div class="mag__half mag__half--l"></div><div class="mag__half mag__half--r"></div>' +
+        '<div class="mag__leaf" hidden><div class="mag__face mag__face--front"></div><div class="mag__face mag__face--back"></div></div>' +
+        '<button type="button" class="mag__hit mag__hit--prev" aria-label="Previous page">' + chevronSvg(-1) + '</button>' +
+        '<button type="button" class="mag__hit mag__hit--next" aria-label="Next page">' + chevronSvg(1) + '</button>' +
+      '</div>' +
+      '<p class="mag__count" aria-live="polite"></p>' +
+    '</section>';
+  }
+  function initMagazine(root, pages) {
+    var book = root.querySelector(".mag__book");
+    var L = root.querySelector(".mag__half--l"), R = root.querySelector(".mag__half--r");
+    var leaf = root.querySelector(".mag__leaf");
+    var front = root.querySelector(".mag__face--front"), back = root.querySelector(".mag__face--back");
+    var count = root.querySelector(".mag__count");
+    var idx = 0, busy = false, DUR = REDUCED ? 0 : 900;
+    function url(k) { return 'url("' + ROOT + pages[k].src + '")'; }
+    function paint(el, k) { el.style.backgroundImage = url(k); }
+    var loaded = {};
+    function preload(k) { k = (k + pages.length) % pages.length; if (loaded[k]) return; loaded[k] = 1; var i = new Image(); i.src = ROOT + pages[k].src; }
+    function show(k) {
+      idx = k; paint(L, k); paint(R, k);
+      preload(k + 1); preload(k + 2); preload(k - 1);
+      count.textContent = (k + 1) + " / " + pages.length;
+      book.setAttribute("aria-label", pages[k].alt || "");
+    }
+    function turn(dir) {
+      if (busy) return;
+      var to = (idx + dir + pages.length) % pages.length;
+      if (!DUR) { show(to); return; }
+      busy = true;
+      // vorwärts: rechte Seite klappt nach links; rückwärts: linke Seite klappt nach rechts
+      leaf.className = "mag__leaf mag__leaf--" + (dir > 0 ? "next" : "prev");
+      if (dir > 0) { paint(front, idx); paint(back, to); paint(R, to); }
+      else { paint(front, idx); paint(back, to); paint(L, to); }
+      leaf.hidden = false;
+      void leaf.offsetWidth;
+      leaf.classList.add("is-turning");
+      setTimeout(function () {
+        show(to); leaf.hidden = true; leaf.classList.remove("is-turning"); busy = false;
+      }, DUR);
+    }
+    root.querySelector(".mag__hit--prev").addEventListener("click", function () { turn(-1); });
+    root.querySelector(".mag__hit--next").addEventListener("click", function () { turn(1); });
+    document.addEventListener("keydown", function (e) {
+      if (html.classList.contains("has-lightbox") || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+      var r = root.getBoundingClientRect();
+      if (r.top > window.innerHeight * 0.6 || r.bottom < window.innerHeight * 0.4) return;   // nur wenn im Bild
+      e.preventDefault(); turn(e.key === "ArrowRight" ? 1 : -1);
+    });
+    var sx = null;
+    book.addEventListener("pointerdown", function (e) { sx = e.clientX; });
+    book.addEventListener("pointerup", function (e) {
+      if (sx === null) return; var dx = e.clientX - sx; sx = null;
+      if (Math.abs(dx) > 50 && e.pointerType !== "mouse") turn(dx < 0 ? 1 : -1);
+    });
+    show(0);
   }
 
   // Leertaste: Film starten/stoppen, wenn er im Bild ist – sonst alle Fenster-Videos
